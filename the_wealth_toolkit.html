@@ -1,0 +1,2867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0f1e3a">
+<meta name="description" content="The companion calculator suite to The Quiet Fortune. Eight precise, private, browser-only tools for the patient American wealth builder.">
+<title>The Wealth Toolkit — Companion to The Quiet Fortune</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0f1e3a;
+    --navy-soft: #1c2d4f;
+    --navy-deeper: #091428;
+    --ivory: #f5efe2;
+    --ivory-warm: #ede5d1;
+    --cream: #faf6ea;
+    --gold: #c9a961;
+    --gold-soft: #e9d9a8;
+    --gold-pale: #f5ecd0;
+    --rust: #a8472a;
+    --rust-soft: #f0d9cf;
+    --sage: #4a6b5e;
+    --sage-soft: #dde6e0;
+    --rule: #d4c7a8;
+    --muted: #6e6450;
+    --ink: #1a1a1a;
+    --shadow-sm: 0 1px 2px rgba(15,30,58,0.04);
+    --shadow: 0 2px 4px rgba(15,30,58,0.04), 0 8px 24px rgba(15,30,58,0.07);
+    --shadow-lg: 0 1px 2px rgba(15,30,58,0.06), 0 16px 48px rgba(15,30,58,0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--ivory);
+    background-image:
+      radial-gradient(circle at 12% 18%, rgba(201,169,97,0.06) 0%, transparent 42%),
+      radial-gradient(circle at 88% 82%, rgba(15,30,58,0.04) 0%, transparent 40%);
+    color: var(--ink);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 15.5px;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    min-height: 100vh;
+  }
+
+  /* Paper grain — same as the main guide */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.32;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0.4 0 0 0 0 0.35 0 0 0 0 0.22 0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  h1, h2, h3, h4 { font-family: 'Playfair Display', Georgia, serif; font-weight: 500; letter-spacing: -0.015em; line-height: 1.18; color: var(--navy); }
+  .mono { font-family: 'JetBrains Mono', monospace; font-size: 0.78em; letter-spacing: 0.06em; text-transform: uppercase; }
+
+  /* Topbar */
+  .topbar {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(245,239,226,0.94);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .topbar-inner {
+    max-width: 1280px; margin: 0 auto;
+    padding: 16px 28px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px;
+  }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .brand-mark {
+    width: 38px; height: 38px;
+    background: var(--navy); color: var(--cream);
+    display: grid; place-items: center;
+    font-family: 'Playfair Display', serif; font-weight: 600;
+    font-size: 20px;
+    border-radius: 2px;
+    position: relative;
+  }
+  .brand-mark::after {
+    content: '';
+    position: absolute;
+    bottom: -3px; right: -3px;
+    width: 9px; height: 9px;
+    background: var(--gold);
+    transform: rotate(45deg);
+  }
+  .brand-text { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 500; letter-spacing: 0.01em; }
+  .brand-text em { font-style: italic; font-weight: 400; color: var(--gold); }
+  .topbar-meta {
+    font-size: 12px;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.08em;
+  }
+
+  /* Hero */
+  .hero {
+    padding: 84px 28px 56px;
+    max-width: 1100px; margin: 0 auto;
+    text-align: center; position: relative; z-index: 2;
+  }
+  .hero-eyebrow {
+    color: var(--gold); font-size: 11px;
+    letter-spacing: 0.32em; margin-bottom: 22px;
+    display: inline-flex; align-items: center; gap: 18px;
+    font-weight: 500;
+  }
+  .hero-eyebrow::before, .hero-eyebrow::after {
+    content: ''; width: 36px; height: 1px; background: var(--gold);
+  }
+  .hero h1 {
+    font-size: clamp(38px, 6.4vw, 80px);
+    font-weight: 400;
+    margin-bottom: 24px;
+    line-height: 1.0;
+  }
+  .hero h1 em { font-style: italic; color: var(--gold); font-weight: 400; }
+  .hero-sub {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: clamp(17px, 2.1vw, 21px);
+    color: var(--navy-soft);
+    max-width: 660px; margin: 0 auto;
+    line-height: 1.5;
+  }
+
+  /* Tools navigation */
+  .tool-nav {
+    position: relative; z-index: 2;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+  .tool-nav-inner {
+    background: var(--cream);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 12px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    box-shadow: var(--shadow);
+  }
+  .tool-tab {
+    padding: 14px 12px;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    cursor: pointer;
+    text-align: left;
+    font-family: 'Inter', sans-serif;
+    transition: all 0.18s;
+    color: var(--navy-soft);
+  }
+  .tool-tab .tab-num {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.12em;
+    margin-bottom: 4px;
+  }
+  .tool-tab .tab-name {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--navy);
+  }
+  .tool-tab:hover {
+    background: var(--ivory-warm);
+    border-color: var(--rule);
+  }
+  .tool-tab.active {
+    background: var(--navy);
+    border-color: var(--navy);
+  }
+  .tool-tab.active .tab-num { color: var(--gold); }
+  .tool-tab.active .tab-name { color: var(--cream); }
+
+  /* Tool container */
+  .tool-container {
+    position: relative; z-index: 2;
+    max-width: 1180px;
+    margin: 48px auto 80px;
+    padding: 0 28px;
+  }
+  .tool {
+    display: none;
+    animation: fadeIn 0.4s ease;
+  }
+  .tool.active { display: block; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .tool-header {
+    margin-bottom: 36px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .tool-eyebrow {
+    color: var(--gold);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    margin-bottom: 10px;
+    font-weight: 500;
+  }
+  .tool-title {
+    font-size: clamp(28px, 4vw, 42px);
+    margin-bottom: 12px;
+    font-weight: 500;
+  }
+  .tool-title em { font-style: italic; color: var(--gold); font-weight: 400; }
+  .tool-desc {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 17px;
+    color: var(--navy-soft);
+    max-width: 720px;
+    line-height: 1.5;
+  }
+
+  /* Tool body layout */
+  .tool-body {
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+
+  .panel {
+    background: var(--cream);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 28px;
+    box-shadow: var(--shadow-sm);
+  }
+  .panel.dark {
+    background: var(--navy);
+    color: var(--cream);
+    border-color: var(--navy);
+  }
+  .panel.dark h3, .panel.dark .panel-title { color: var(--cream); }
+  .panel-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    color: var(--muted);
+    margin-bottom: 22px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--rule);
+    font-weight: 600;
+  }
+  .panel.dark .panel-title {
+    color: var(--gold);
+    border-bottom-color: rgba(201,169,97,0.3);
+  }
+
+  /* Form inputs */
+  .field {
+    margin-bottom: 18px;
+  }
+  .field-label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--navy);
+    margin-bottom: 6px;
+    letter-spacing: 0.01em;
+  }
+  .field-hint {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 4px;
+    line-height: 1.5;
+  }
+  .field-input-wrap {
+    position: relative;
+  }
+  .field-prefix {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    pointer-events: none;
+  }
+  .field-suffix {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    pointer-events: none;
+  }
+  .field input[type="number"],
+  .field input[type="text"],
+  .field select {
+    width: 100%;
+    padding: 11px 14px;
+    background: white;
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    color: var(--navy);
+    transition: border-color 0.15s, box-shadow 0.15s;
+    -moz-appearance: textfield;
+  }
+  .field input[type="number"]::-webkit-outer-spin-button,
+  .field input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none; margin: 0;
+  }
+  .field input.with-prefix { padding-left: 28px; }
+  .field input.with-suffix { padding-right: 38px; }
+  .field input:focus, .field select:focus {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(201,169,97,0.15);
+  }
+  .field select {
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236e6450' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 36px;
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* Sliders */
+  .slider-row {
+    display: flex; align-items: center; gap: 14px;
+    margin-top: 6px;
+  }
+  .slider-row input[type="range"] {
+    flex: 1;
+    -webkit-appearance: none;
+    appearance: none;
+    height: 4px;
+    background: var(--rule);
+    border-radius: 2px;
+    outline: none;
+  }
+  .slider-row input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px; height: 18px;
+    background: var(--gold);
+    border: 2px solid var(--cream);
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(15,30,58,0.2);
+  }
+  .slider-row input[type="range"]::-moz-range-thumb {
+    width: 18px; height: 18px;
+    background: var(--gold);
+    border: 2px solid var(--cream);
+    border-radius: 50%;
+    cursor: pointer;
+    border: none;
+  }
+  .slider-value {
+    min-width: 64px;
+    text-align: right;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--navy);
+    font-weight: 600;
+  }
+
+  /* Radio pill group */
+  .pill-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .pill-group input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .pill-group label {
+    padding: 8px 14px;
+    background: white;
+    border: 1px solid var(--rule);
+    border-radius: 100px;
+    cursor: pointer;
+    font-size: 12.5px;
+    color: var(--navy-soft);
+    transition: all 0.15s;
+    user-select: none;
+  }
+  .pill-group input[type="radio"]:checked + label {
+    background: var(--navy);
+    color: var(--gold);
+    border-color: var(--navy);
+  }
+  .pill-group label:hover {
+    border-color: var(--gold);
+  }
+
+  /* Result display */
+  .result-hero {
+    text-align: center;
+    padding: 36px 24px;
+    margin-bottom: 24px;
+    background: var(--navy);
+    color: var(--cream);
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+  }
+  .result-hero::before {
+    content: '';
+    position: absolute;
+    top: -20px; right: -20px;
+    width: 120px; height: 120px;
+    background: linear-gradient(135deg, transparent 50%, var(--gold) 50%);
+    opacity: 0.15;
+  }
+  .result-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    color: var(--gold);
+    margin-bottom: 14px;
+    font-weight: 500;
+    position: relative;
+  }
+  .result-num {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px, 6vw, 64px);
+    line-height: 1;
+    color: var(--cream);
+    font-weight: 500;
+    position: relative;
+  }
+  .result-num em { font-style: italic; color: var(--gold); font-weight: 400; }
+  .result-sub {
+    margin-top: 14px;
+    font-size: 13px;
+    color: rgba(245,239,226,0.78);
+    font-style: italic;
+    font-family: 'Playfair Display', serif;
+    position: relative;
+  }
+
+  /* Stat grid */
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .stat-card {
+    padding: 18px 20px;
+    background: var(--cream);
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+  }
+  .stat-card .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+  .stat-card .value {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    color: var(--navy);
+    font-weight: 500;
+    line-height: 1.1;
+  }
+  .stat-card .value.gold { color: var(--gold); }
+  .stat-card .value.rust { color: var(--rust); }
+  .stat-card .value.sage { color: var(--sage); }
+  .stat-card .delta {
+    font-size: 11.5px;
+    color: var(--sage);
+    margin-top: 4px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .stat-card .delta.negative { color: var(--rust); }
+
+  /* Insight callouts */
+  .insight {
+    margin-top: 24px;
+    padding: 20px 24px;
+    background: var(--gold-pale);
+    border-left: 3px solid var(--gold);
+    border-radius: 2px;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .insight strong { color: var(--navy); }
+  .insight-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: #8a6b1a;
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  .insight.sage {
+    background: var(--sage-soft);
+    border-left-color: var(--sage);
+  }
+  .insight.sage .insight-label { color: var(--sage); }
+  .insight.rust {
+    background: var(--rust-soft);
+    border-left-color: var(--rust);
+  }
+  .insight.rust .insight-label { color: var(--rust); }
+
+  /* Chart container */
+  .chart-wrap {
+    background: var(--cream);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 24px;
+    margin-bottom: 20px;
+  }
+  .chart-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    color: var(--muted);
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
+  svg.chart {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* Net worth tracker: line item list */
+  .line-item {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 10px;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--rule);
+  }
+  .line-item:last-child { border-bottom: none; }
+  .line-item input[type="text"] {
+    background: transparent;
+    border: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 13.5px;
+    color: var(--navy);
+    padding: 4px 0;
+    border-bottom: 1px solid transparent;
+  }
+  .line-item input[type="text"]:focus {
+    outline: none;
+    border-bottom-color: var(--gold);
+  }
+  .line-item input[type="number"] {
+    background: transparent;
+    border: none;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--navy);
+    text-align: right;
+    padding: 4px 6px;
+    width: 110px;
+    border-bottom: 1px solid transparent;
+  }
+  .line-item input[type="number"]:focus {
+    outline: none;
+    border-bottom-color: var(--gold);
+  }
+  .line-item .remove-btn {
+    background: none;
+    border: none;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 18px;
+    padding: 2px 6px;
+    line-height: 1;
+  }
+  .line-item .remove-btn:hover { color: var(--rust); }
+
+  .add-row {
+    margin-top: 10px;
+    padding: 8px 14px;
+    background: transparent;
+    border: 1px dashed var(--rule);
+    border-radius: 3px;
+    color: var(--muted);
+    cursor: pointer;
+    width: 100%;
+    font-family: 'Inter', sans-serif;
+    font-size: 12.5px;
+    transition: all 0.15s;
+  }
+  .add-row:hover {
+    border-color: var(--gold);
+    color: var(--navy);
+    background: var(--gold-pale);
+  }
+
+  .subtotal-row {
+    display: flex; justify-content: space-between;
+    padding: 12px 0;
+    margin-top: 8px;
+    border-top: 2px solid var(--navy);
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    color: var(--navy);
+    font-size: 14px;
+  }
+
+  /* Section heading inside panel */
+  .section-h {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--navy);
+    margin-bottom: 12px;
+    margin-top: 22px;
+  }
+  .section-h:first-child { margin-top: 0; }
+
+  /* Decision tree */
+  .decision-tree {
+    display: flex; flex-direction: column;
+    gap: 16px;
+  }
+  .decision-question {
+    background: var(--cream);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--navy);
+    padding: 22px 26px;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .decision-question.answered {
+    border-left-color: var(--sage);
+    background: var(--sage-soft);
+  }
+  .decision-question h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+  .decision-question .question-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--gold);
+    letter-spacing: 0.2em;
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  .decision-question .answers {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin-top: 12px;
+  }
+  .decision-question .answers button {
+    padding: 8px 16px;
+    background: white;
+    border: 1px solid var(--rule);
+    border-radius: 100px;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    color: var(--navy-soft);
+    transition: all 0.15s;
+  }
+  .decision-question .answers button:hover {
+    border-color: var(--gold);
+    color: var(--navy);
+  }
+  .decision-question .answers button.selected {
+    background: var(--navy);
+    color: var(--gold);
+    border-color: var(--navy);
+  }
+
+  .recommendation {
+    background: var(--gold-pale);
+    border: 1px solid var(--gold);
+    padding: 28px;
+    border-radius: 4px;
+    margin-top: 20px;
+  }
+  .recommendation h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: var(--navy);
+    margin-bottom: 14px;
+    font-weight: 500;
+  }
+  .recommendation h3 em { color: var(--gold); font-style: italic; }
+  .recommendation p { color: var(--ink); margin-bottom: 12px; }
+  .recommendation .rec-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: #8a6b1a;
+    letter-spacing: 0.2em;
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+  .recommendation ul {
+    list-style: none;
+    margin-top: 14px;
+  }
+  .recommendation li {
+    padding-left: 24px;
+    position: relative;
+    margin-bottom: 10px;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .recommendation li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  /* Checklist style */
+  .checklist {
+    list-style: none;
+  }
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 22px; height: 22px;
+    border: 2px solid var(--rule);
+    border-radius: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+    margin-top: 1px;
+    position: relative;
+    background: white;
+    transition: all 0.15s;
+  }
+  .checklist input[type="checkbox"]:checked {
+    background: var(--navy);
+    border-color: var(--navy);
+  }
+  .checklist input[type="checkbox"]:checked::after {
+    content: '';
+    position: absolute;
+    left: 5px; top: 1px;
+    width: 6px; height: 12px;
+    border: solid var(--gold);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+  .checklist .item-content { flex: 1; }
+  .checklist .item-title {
+    font-weight: 500;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+  .checklist .item-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+  .checklist .item-month {
+    display: inline-block;
+    padding: 2px 8px;
+    background: var(--gold-pale);
+    color: #8a6b1a;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: 2px;
+    margin-left: 8px;
+    font-weight: 600;
+  }
+  .checklist li.checked .item-title { text-decoration: line-through; opacity: 0.6; }
+  .checklist li.checked .item-desc { opacity: 0.5; }
+
+  .checklist-progress {
+    margin-bottom: 24px;
+    padding: 20px 24px;
+    background: var(--navy);
+    color: var(--cream);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .checklist-progress .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: var(--gold);
+    margin-bottom: 4px;
+    font-weight: 600;
+  }
+  .checklist-progress .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    line-height: 1;
+  }
+  .checklist-progress .num em { color: var(--gold); font-style: italic; }
+  .progress-bar {
+    flex: 1;
+    max-width: 220px;
+    height: 6px;
+    background: rgba(245,239,226,0.2);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-left: 28px;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: var(--gold);
+    transition: width 0.3s ease;
+  }
+
+  /* Privacy note */
+  .privacy-note {
+    margin-top: 28px;
+    padding: 14px 18px;
+    background: var(--ivory-warm);
+    border-radius: 3px;
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    line-height: 1.5;
+  }
+  .privacy-note::before {
+    content: '🔒';
+    font-size: 16px;
+  }
+
+  /* Footer */
+  .footer {
+    border-top: 1px solid var(--rule);
+    margin-top: 60px;
+    padding: 50px 28px 60px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12.5px;
+    position: relative; z-index: 2;
+  }
+  .footer-quote {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 19px;
+    color: var(--navy);
+    max-width: 520px;
+    margin: 0 auto 18px;
+    line-height: 1.45;
+  }
+  .footer .disclaimer {
+    max-width: 640px;
+    margin: 18px auto 0;
+    font-size: 11.5px;
+    line-height: 1.6;
+    opacity: 0.85;
+  }
+
+  /* Mobile */
+  @media (max-width: 980px) {
+    .tool-nav-inner { grid-template-columns: repeat(2, 1fr); }
+    .tool-body { grid-template-columns: 1fr; gap: 24px; }
+    .hero { padding: 48px 22px 36px; }
+    .tool-container { padding: 0 20px; margin-top: 36px; }
+    .topbar-inner { padding: 14px 20px; }
+    .checklist-progress { flex-direction: column; align-items: flex-start; gap: 16px; }
+    .progress-bar { margin-left: 0; width: 100%; max-width: none; }
+  }
+
+  @media (max-width: 540px) {
+    .tool-nav-inner { grid-template-columns: 1fr; }
+    .panel { padding: 22px 20px; }
+    .result-hero { padding: 28px 18px; }
+    .stat-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .stat-card { padding: 14px 16px; }
+    .stat-card .value { font-size: 22px; }
+    .topbar-meta { display: none; }
+    body { font-size: 14.5px; }
+  }
+
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark">Q</div>
+      <div class="brand-text">The Wealth <em>Toolkit</em></div>
+    </div>
+    <div class="topbar-meta">EDITION 2026 · 8 TOOLS</div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-eyebrow">A COMPANION TO THE QUIET FORTUNE</div>
+  <h1>The Wealth <em>Toolkit</em></h1>
+  <p class="hero-sub">Eight precise calculators for the patient American wealth builder. Your data stays in your browser — nothing is ever sent anywhere.</p>
+</section>
+
+<nav class="tool-nav">
+  <div class="tool-nav-inner">
+    <button class="tool-tab active" data-tool="networth">
+      <span class="tab-num">01</span>
+      <span class="tab-name">Net Worth Tracker</span>
+    </button>
+    <button class="tool-tab" data-tool="priority">
+      <span class="tab-num">02</span>
+      <span class="tab-name">Where Should My Next $1,000 Go?</span>
+    </button>
+    <button class="tool-tab" data-tool="compound">
+      <span class="tab-num">03</span>
+      <span class="tab-name">Compound Interest Visualizer</span>
+    </button>
+    <button class="tool-tab" data-tool="fire">
+      <span class="tab-num">04</span>
+      <span class="tab-name">FIRE Number Calculator</span>
+    </button>
+    <button class="tool-tab" data-tool="maxer">
+      <span class="tab-num">05</span>
+      <span class="tab-name">Tax-Advantaged Maxer</span>
+    </button>
+    <button class="tool-tab" data-tool="rothdecision">
+      <span class="tab-num">06</span>
+      <span class="tab-name">Roth vs Traditional</span>
+    </button>
+    <button class="tool-tab" data-tool="rentvbuy">
+      <span class="tab-num">07</span>
+      <span class="tab-name">Rent vs Buy</span>
+    </button>
+    <button class="tool-tab" data-tool="backdoor">
+      <span class="tab-num">08</span>
+      <span class="tab-name">Backdoor Roth Checklist</span>
+    </button>
+  </div>
+</nav>
+
+<main class="tool-container">
+
+  <!-- ===== TOOL 01: NET WORTH TRACKER ===== -->
+  <section class="tool active" id="tool-networth">
+    <div class="tool-header">
+      <div class="tool-eyebrow">TOOL 01 · TRACKER</div>
+      <h2 class="tool-title">Net Worth <em>Tracker</em></h2>
+      <p class="tool-desc">The single most useful number to track quarterly. List what you own, list what you owe, watch the gap widen over years. Your data auto-saves in this browser.</p>
+    </div>
+
+    <div class="tool-body">
+      <div>
+        <div class="panel">
+          <div class="panel-title">Assets — what you own</div>
+          <div id="assets-list"></div>
+          <button class="add-row" id="add-asset">+ Add asset</button>
+          <div class="subtotal-row">
+            <span>Total Assets</span>
+            <span id="assets-total">$0</span>
+          </div>
+        </div>
+
+        <div style="height: 20px;"></div>
+
+        <div class="panel">
+          <div class="panel-title">Liabilities — what you owe</div>
+          <div id="liabilities-list"></div>
+          <button class="add-row" id="add-liability">+ Add liability</button>
+          <div class="subtotal-row">
+            <span>Total Liabilities</span>
+            <span id="liabilities-total">$0</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="result-hero">
+          <div class="result-label">YOUR NET WORTH</div>
+          <div class="result-num" id="networth-result">$0</div>
+          <div class="result-sub" id="networth-sub">Add some assets and liabilities to begin</div>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="label">Liquid Assets</div>
+            <div class="value" id="liquid-value">$0</div>
+            <div class="delta" id="liquid-pct">—</div>
+          </div>
+          <div class="stat-card">
+            <div class="label">Invested Assets</div>
+            <div class="value gold" id="invested-value">$0</div>
+            <div class="delta" id="invested-pct">—</div>
+          </div>
+          <div class="stat-card">
+            <div class="label">Real Estate</div>
+            <div class="value" id="re-value">$0</div>
+            <div class="delta" id="re-pct">—</div>
+          </div>
+          <div class="stat-card">
+            <div class="label">Debt-to-Asset Ratio</div>
+            <div class="value sage" id="dta-ratio">0%</div>
+            <div class="delta" id="dta-note">Healthy: below 35%</div>
+          </div>
+        </div>
+
+        <div class="insight" id="networth-insight">
+          <div class="insight-label">QUIET OBSERVATION</div>
+          <p id="networth-insight-text">Most Americans don't know their net worth within $50,000. Knowing yours — exactly, updated quarterly — is itself a meaningful financial skill. Welcome to the small minority who track this.</p>
+        </div>
+
+        <div class="privacy-note">
+          Your net worth data is stored only in this browser. Nothing is sent over the internet. Clear it any time with the button below.
+        </div>
+
+        <div style="margin-top: 14px; text-align: right;">
+          <button id="clear-networth" style="background: transparent; border: 1px solid var(--rule); color: var(--muted); padding: 8px 14px; border-radius: 3px; cursor: pointer; font-family: inherit; font-size: 12px;">Clear all data</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TOOL 02: WHERE SHOULD MY NEXT $1,000 GO ===== -->
+  <section class="tool" id="tool-priority">
+    <div class="tool-header">
+      <div class="tool-eyebrow">TOOL 02 · DECISION GUIDE</div>
+      <h2 class="tool-title">Where Should My Next <em>$1,000</em> Go?</h2>
+      <p class="tool-desc">A five-question decision tree that gives you a personalized priority ordering — based on the canonical money flowchart, adapted for your situation.</p>
+    </div>
+
+    <div class="tool-body">
+      <div>
+        <div class="decision-tree" id="decision-tree">
+          <div class="decision-question" data-q="emergency">
+            <div class="question-num">QUESTION 01</div>
+            <h4>Do you have at least $1,000 in a savings account for emergencies?</h4>
+            <div class="answers">
+              <button data-value="no">No, not yet</button>
+              <button data-value="starter">Yes, about $1,000</button>
+              <button data-value="full">Yes, 3-6 months of expenses</button>
+            </div>
+          </div>
+
+          <div class="decision-question" data-q="hidebt">
+            <div class="question-num">QUESTION 02</div>
+            <h4>Do you have any debt above 7% interest? (credit cards, personal loans, etc.)</h4>
+            <div class="answers">
+              <button data-value="yes">Yes</button>
+              <button data-value="no">No</button>
+            </div>
+          </div>
+
+          <div class="decision-question" data-q="match">
+            <div class="question-num">QUESTION 03</div>
+            <h4>Does your employer offer a 401(k) match? Are you currently capturing the full match?</h4>
+            <div class="answers">
+              <button data-value="no-match">No match offered</button>
+              <button data-value="not-capturing">Match offered, not capturing it</button>
+              <button data-value="capturing">Yes, fully capturing</button>
+            </div>
+          </div>
+
+          <div class="decision-question" data-q="hsa">
+            <div class="question-num">QUESTION 04</div>
+            <h4>Are you enrolled in a high-deductible health plan (HDHP) — making you HSA-eligible?</h4>
+            <div class="answers">
+              <button data-value="yes-not-maxed">Yes, but not maxed</button>
+              <button data-value="yes-maxed">Yes, and already maxed</button>
+              <button data-value="no">No / not eligible</button>
+            </div>
+          </div>
+
+          <div class="decision-question" data-q="income">
+            <div class="question-num">QUESTION 05</div>
+            <h4>What's your approximate annual income?</h4>
+            <div class="answers">
+              <button data-value="low">Under $100K</button>
+              <button data-value="mid">$100K – $200K</button>
+              <button data-value="high">Above $200K</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="privacy-note">
+          This decision tree generates a personalized priority. Nothing is saved or transmitted. Each session is independent.
+        </div>
+      </div>
+
+      <div>
+        <div id="priority-result" style="display:none;">
+          <div class="recommendation">
+            <div class="rec-num">YOUR PRIORITY ORDER</div>
+            <h3>Your <em>next $1,000</em></h3>
+            <p id="priority-summary">Based on your answers, here's where this dollar generates the highest after-tax return:</p>
+            <ul id="priority-list"></ul>
+          </div>
+          <div class="insight" id="priority-insight">
+            <div class="insight-label">WHY THIS ORDER</div>
+            <p id="priority-insight-text"></p>
+          </div>
+        </div>
+        <div id="priority-placeholder" class="panel">
+          <p style="text-align:center; padding: 36px 12px; color: var(--muted); font-style: italic; font-family: 'Playfair Display', serif; font-size: 17px;">
+            Answer the five questions on the left to receive your personalized priority order.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TOOL 03: COMPOUND INTEREST VISUALIZER ===== -->
+  <section class="tool" id="tool-compound">
+    <div class="tool-header">
+      <div class="tool-eyebrow">TOOL 03 · VISUALIZER</div>
+      <h2 class="tool-title">Compound Interest <em>Visualizer</em></h2>
+      <p class="tool-desc">The most consequential math in personal finance, made visible. Watch what happens to your money over decades — and what difference five years of waiting makes.</p>
+    </div>
+
+    <div class="tool-body">
+      <div>
+        <div class="panel">
+          <div class="panel-title">Your Inputs</div>
+
+          <div class="field">
+            <label class="field-label">Starting balance</label>
+            <div class="field-input-wrap">
+              <span class="field-prefix">$</span>
+              <input type="number" id="c-start" value="10000" class="with-prefix" min="0" step="1000">
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label">Monthly contribution</label>
+            <div class="field-input-wrap">
+              <span class="field-prefix">$</span>
+              <input type="number" id="c-monthly" value="500" class="with-prefix" min="0" step="50">
+            </div>
+            <div class="field-hint">How much you'll add each month, indexed to inflation</div>
+          </div>
+
+          <div class="field">
+            <label class="field-label">Expected annual return</label>
+            <div class="slider-row">
+              <input type="range" id="c-return-slider" min="3" max="12" step="0.5" value="7">
+              <div class="slider-value"><span id="c-return-val">7.0</span>%</div>
+            </div>
+            <div class="field-hint">Historical S&amp;P 500: ~10% nominal, ~7% real (inflation-adjusted)</div>
+          </div>
+
+          <div class="field">
+            <label class="field-label">Years to invest</label>
+            <div class="slider-row">
+              <input type="range" id="c-years-slider" min="5" max="50" step="1" value="30">
+              <div class="slider-value"><span id="c-years-val">30</span> yrs</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="result-hero">
+          <div class="result-label">PROJECTED ENDING BALANCE</div>
+          <div class="result-num" id="c-result">$0</div>
+          <div class="result-sub" id="c-result-sub">Patience compounded</div>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="label">You'll Contribute</div>
+            <div class="value" id="c-contributed">$0</div>
+          </div>
+          <div class="stat-card">
+            <div class="label">Growth (Interest)</div>
+            <div class="value gold" id="c-growth">$0</div>
+          </div>
+          <div class="stat-card">
+            <div class="label">Growth Multiple</div>
+            <div class="value" id="c-multiple">0×</div>
+          </div>
+          <div class="stat-card">
+            <div class="label">Effective Annual Add</div>
+            <div class="value sage" id="c-effective">$0</div>
+          </div>
+        </div>
+
+        <div class="chart-wrap">
+          <div class="chart-title">GROWTH OVER TIME</div>
+          <svg class="chart" id="compound-chart" viewBox="0 0 600 280" preserveAspectRatio="xMidYMid meet"></svg>
+        </div>
+
+        <div class="insight" id="c-insight">
+          <div class="insight-label">THE QUIET MATH</div>
+          <p id="c-insight-text"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TOOL 04: FIRE NUMBER ===== -->
+  <section class="tool" id="tool-fire">
+    <div class="tool-header">
+      <div class="tool-eyebrow">TOOL 04 · CALCULATOR</div>
+      <h2 class="tool-title">FIRE Number <em>Calculator</em></h2>
+      <p class="tool-desc">The amount you need invested to safely retire — based on the 4% Safe Withdrawal Rate, the most-studied number in financial independence research.</p>
+    </div>
+
+    <div class="tool-body">
+      <div>
+        <div class="panel">
+          <div class="panel-title">Your Numbers</div>
+
+          <div class="field">
+            <label class="field-label">Annual spending in retirement</label>
+            <div class="field-input-wrap">
+              <span class="field-prefix">$</span>
+              <input type="number" id="f-spending" value="60000" class="with-prefix" min="0" step="1000">
+            </div>
+            <div class="field-hint">In today's dollars — what you'd need to live on each year</div>
+          </div>
+
+          <div class="field">
+            <label class="field-label">Safe Withdrawal Rate</label>
+            <div class="pill-group" style="margin-top:6px;">
+              <input type="radio" id="swr-3" name="swr" value="3">
+              <label for="swr-3">3.0% (very conservative)</label>
+              <input type="radio" id="swr-35" name="swr" value="3.5">
+              <label for="swr-35">3.5% (Lean FIRE)</label>
+              <input type="radio" id="swr-4" name="swr" value="4" checked>
+              <label for="swr-4">4.0% (Trinity Study)</label>
+              <input type="radio" id="swr-45" name="swr" value="4.5">
+              <label for="swr-45">4.5% (more aggressive)</label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label">Current invested net worth</label>
+            <div class="field-input-wrap">
+              <span class="field-prefix">$</span>
+              <input type="number" id="f-current" value="150000" class="with-prefix" min="0" step="5000">
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label">Annual savings rate</label>
+            <div class="field-input-wrap">
+              <span class="field-prefix">$</span>
+              <input type="number" id="f-savings" value="30000" class="with-prefix" min="0" step="1000">
+            </div>
+            <div class="field-hint">How much you save and invest each year</div>
+          </div>
+
+          <div class="field">
+            <label class="field-label">Real expected return</label>
+            <div class="slider-row">
+              <input type="range" id="f-return-slider" min="3" max="9" step="0.5" value="6">
+              <div class="slider-value"><span id="f-return-val">6.0</span>%</div>
+            </div>
+            <div class="field-hint">After inflation — historically 5-7% for diversified portfolios</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="result-hero">
+          <div class="result-label">YOUR FIRE NUMBER</div>
+          <div class="result-num" id="fire-number">$0</div>
+          <div class="result-sub" id="fire-sub">Total invested net worth required</div>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="label">Years to FIRE</div>
+            <div class="value gold" id="fire-years">—</div>
+            <div class="delta" id="fire-years-note">At current savings rate</div>
+          </div>
+          <div class="stat-card">
+            <div class="label">Coast FIRE Number</div>
+            <div class="value" id="coast-fire">—</div>
+            <div class="delta">Stop saving, let it grow to 65</div>
+          </div>
+          <div class="stat-card">
+            <div class="label">Progress to FIRE</div>
+            <div class="value sage" id="fire-progress">0%</div>
+            <div class="delta" id="fire-progress-note">—</div>
+          </div>
+          <div class="stat-card">
+            <div class="label">Monthly Income at FIRE</div>
+            <div class="value" id="fire-monthly">$0</div>
+            <div class="delta">From your portfolio</div>
+          </div>
+        </div>
+
+        <div class="chart-wrap">
+          <div class="chart-title">YOUR PATH TO FIRE</div>
+          <svg class="chart" id="fire-chart" viewBox="0 0 600 280" preserveAspectRatio="xMidYMid meet"></svg>
+        </div>
+
+        <div class="insight sage" id="fire-insight">
+          <div class="insight-label">A FOOTNOTE ABOUT THE 4% RULE</div>
+          <p>The 4% Safe Withdrawal Rate comes from the 1998 Trinity Study, which examined U.S. portfolio returns from 1926 to 1995. It was designed for a 30-year retirement. For longer horizons (early retirement at 40-50), many planners use 3.25-3.5%. Use 3-3.5% if you want a wider margin of safety; 4% if you're flexible enough to reduce spending in bad market years.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TOOL 05: TAX-ADVANTAGED MAXER ===== -->
+  <section class="tool" id="tool-maxer">
+    <div class="tool-header">
+      <div class="tool-eyebrow">TOOL 05 · OPTIMIZER</div>
+      <h2 class="tool-title">Tax-Advantaged Account <em>Maxer</em></h2>
+      <p class="tool-desc">For 2026, you can shelter up to $115,000+ of income across tax-advantaged accounts. Here's how much you could be sheltering — and how much tax that saves.</p>
+    </div>
+
+    <div class="tool-body">
+      <div>
+        <div class="panel">
+          <div class="panel-title">Your Situation</div>
+
+          <div class="field">
+            <label class="field-label">Filing status</label>
+            <div class="pill-group" style="margin-top:6px;">
+              <input type="radio" id="m-single" name="m-filing" value="single" checked>
+              <label for="m-single">Single</label>
+              <input type="radio" id="m-mfj" name="m-filing" value="mfj">
+              <label for="m-mfj">Married Filing Jointly</label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label">Your age</label>
+            <div class="field-input-wrap">
+              <input type="number" id="m-age" value="35" min="18" max="100" step="1">
+            </div>
+            <div class="field-hint">Catch-up contributions available at 50+; super catch-up at 60-63</div>
+          </div>
+
+          <div class="field">
+            <label class="field-label">Annual gross income</label>
+            <div class="field-input-wrap">
+              <span class="field-prefix">$</span>
+              <input type="number" id="m-income" value="120000" class="with-prefix" min="0" step="5000">
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label">HDHP coverage type</label>
+            <div class="pill-group" style="margin-top:6px;">
+              <input type="radio" id="m-hsa-none" name="m-hsa" value="none">
+              <label for="m-hsa-none">Not on HDHP</label>
+              <input type="radio" id="m-hsa-self" name="m-hsa" value="self" checked>
+              <label for="m-hsa-self">Self-only HDHP</label>
+              <input type="radio" id="m-hsa-family" name="m-hsa" value="family">
+              <label for="m-hsa-family">Family HDHP</label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label">Has access to Mega Backdoor Roth?</label>
+            <div class="pill-group" style="margin-top:6px;">
+              <input type="radio" id="m-mega-no" name="m-mega" value="no" checked>
+              <label for="m-mega-no">No / Unsure</label>
+              <input type="radio" id="m-mega-yes" name="m-mega" value="yes">
+              <label for="m-mega-yes">Yes</label>
+            </div>
+            <div class="field-hint">Most plans don't. Ask HR if your 401(k) allows after-tax contributions above the employee limit.</div>
+          </div>
+
+          <div class="field">
+            <label class="field-label">Estimated employer 401(k) match</label>
+            <div class="field-input-wrap">
+              <span class="field-prefix">$</span>
+              <input type="number" id="m-match" value="6000" class="with-prefix" min="0" step="500">
+            </div>
+            <div class="field-hint">Annual dollar value of the match you can capture</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="result-hero">
+          <div class="result-label">MAX YOU CAN SHELTER (2026)</div>
+          <div class="result-num" id="m-total">$0</div>
+          <div class="result-sub" id="m-tax-saved-sub">Total tax-advantaged capacity available to you</div>
+        </div>
+
+        <div class="stat-grid" style="grid-template-columns:repeat(2,1fr);">
+          <div class="stat-card">
+            <div class="label">Federal Tax Saved (Est.)</div>
+            <div class="value sage" id="m-tax-saved">$0</div>
+            <div class="delta">Pretax + Roth contributions</div>
+          </div>
+          <div class="stat-card">
+            <div class="label">Marginal Bracket</div>
+            <div class="value gold" id="m-bracket">—</div>
+            <div class="delta">2026 federal rate</div>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-bottom: 0;">
+          <div class="panel-title">Account-by-Account Breakdown</div>
+          <div id="m-breakdown"></div>
+        </div>
+
+        <div class="insight" id="m-insight" style="margin-top: 20px;">
+          <div class="insight-label">THE PICTURE</div>
+          <p id="m-insight-text"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TOOL 06: ROTH VS TRADITIONAL ===== -->
+  <section class="tool" id="tool-rothdecision">
+    <div class="tool-header">
+      <div class="tool-eyebrow">TOOL 06 · DECISION MODEL</div>
+      <h2 class="tool-title">Roth vs Traditional <em>Decision Helper</em></h2>
+      <p class="tool-desc">A model that shows the after-tax ending balance of each approach. The right answer depends entirely on the gap between your current tax bracket and your expected retirement bracket.</p>
+    </div>
+
+    <div class="tool-body">
+      <div>
+        <div class="panel">
+          <div class="panel-title">Your Numbers</div>
+
+          <div class="field">
+            <label class="field-label">Annual contribution amount</label>
+            <div class="field-input-wrap">
+              <span class="field-prefix">$</span>
+              <input type="number" id="r-contrib" value="7500" class="with-prefix" min="0" step="500">
+            </div>
+            <div class="field-hint">2026 IRA limit: $7,500 ($8,600 if 50+)</div>
+          </div>
+
+          <div class="field">
+            <label class="field-label">Current marginal tax bracket</label>
+            <div class="pill-group" style="margin-top:6px;">
+              <input type="radio" id="r-now-12" name="r-now" value="12">
+              <label for="r-now-12">12%</label>
+              <input type="radio" id="r-now-22" name="r-now" value="22" checked>
+              <label for="r-now-22">22%</label>
+              <input type="radio" id="r-now-24" name="r-now" value="24">
+              <label for="r-now-24">24%</label>
+              <input type="radio" id="r-now-32" name="r-now" value="32">
+              <label for="r-now-32">32%</label>
+              <input type="radio" id="r-now-35" name="r-now" value="35">
+              <label for="r-now-35">35%</label>
+              <input type="radio" id="r-now-37" name="r-now" value="37">
+              <label for="r-now-37">37%</label>
+            </div>
+            <div class="field-hint">Your top federal bracket today</div>
+          </div>
+
+          <div class="field">
+            <label class="field-label">Expected retirement bracket</label>
+            <div class="pill-group" style="margin-top:6px;">
+              <input type="radio" id="r-future-0" name="r-future" value="0">
+              <label for="r-future-0">0% (low income)</label>
+              <input type="radio" id="r-future-12" name="r-future" value="12">
+              <label for="r-future-12">12%</label>
+              <input type="radio" id="r-future-22" name="r-future" value="22" checked>
+              <label for="r-future-22">22%</label>
+              <input type="radio" id="r-future-24" name="r-future" value="24">
+              <label for="r-future-24">24%</label>
+              <input type="radio" id="r-future-32" name="r-future" value="32">
+              <label for="r-future-32">32%</label>
+            </div>
+            <div class="field-hint">Your best guess. Most retirees end up 1-2 brackets lower.</div>
+          </div>
+
+          <div class="field">
+            <label class="field-label">Years until retirement</label>
+            <div class="slider-row">
+              <input type="range" id="r-years-slider" min="5" max="45" step="1" value="30">
+              <div class="slider-value"><span id="r-years-val">30</span> yrs</div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label">Expected annual return</label>
+            <div class="slider-row">
+              <input type="range" id="r-return-slider" min="3" max="10" step="0.5" value="7">
+              <div class="slider-value"><span id="r-return-val">7.0</span>%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div id="r-winner-box" class="recommendation" style="margin-bottom: 24px;">
+          <div class="rec-num">RECOMMENDED CHOICE</div>
+          <h3 id="r-winner">—</h3>
+          <p id="r-winner-detail"></p>
+        </div>
+
+        <div class="stat-grid" style="grid-template-columns: 1fr 1fr;">
+          <div class="stat-card" style="border-left: 3px solid var(--gold);">
+            <div class="label">Roth — After-Tax Ending</div>
+            <div class="value gold" id="r-roth-end">$0</div>
+            <div class="delta" id="r-roth-cost">Cost today: $0</div>
+          </div>
+          <div class="stat-card" style="border-left: 3px solid var(--navy);">
+            <div class="label">Traditional — After-Tax Ending</div>
+            <div class="value" id="r-trad-end">$0</div>
+            <div class="delta" id="r-trad-cost">Tax savings today: $0</div>
+          </div>
+        </div>
+
+        <div class="chart-wrap" style="margin-top: 20px;">
+          <div class="chart-title">AFTER-TAX BALANCE COMPARISON</div>
+          <svg class="chart" id="roth-chart" viewBox="0 0 600 240" preserveAspectRatio="xMidYMid meet"></svg>
+        </div>
+
+        <div class="insight" id="r-insight">
+          <div class="insight-label">THE MATH BEHIND THIS</div>
+          <p id="r-insight-text"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TOOL 07: RENT VS BUY ===== -->
+  <section class="tool" id="tool-rentvbuy">
+    <div class="tool-header">
+      <div class="tool-eyebrow">TOOL 07 · HONEST COMPARISON</div>
+      <h2 class="tool-title">Rent vs <em>Buy</em></h2>
+      <p class="tool-desc">An honest comparison that includes the costs most people forget — property tax, maintenance, transaction costs, opportunity cost of the down payment. The answer is rarely obvious.</p>
+    </div>
+
+    <div class="tool-body">
+      <div>
+        <div class="panel">
+          <div class="panel-title">Buying Side</div>
+
+          <div class="field">
+            <label class="field-label">Home purchase price</label>
+            <div class="field-input-wrap">
+              <span class="field-prefix">$</span>
+              <input type="number" id="b-price" value="500000" class="with-prefix" min="0" step="10000">
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label">Down payment</label>
+            <div class="slider-row">
+              <input type="range" id="b-down-slider" min="3" max="50" step="1" value="20">
+              <div class="slider-value"><span id="b-down-val">20</span>%</div>
+            </div>
+            <div class="field-hint">Down payment of <span id="b-down-amount" style="font-family:'JetBrains Mono',monospace;color:var(--navy);font-weight:600;">$100,000</span></div>
+          </div>
+
+          <div class="field">
+            <label class="field-label">Mortgage rate</label>
+            <div class="slider-row">
+              <input type="range" id="b-rate-slider" min="3" max="9" step="0.25" value="6.5">
+              <div class="slider-value"><span id="b-rate-val">6.50</span>%</div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label">Property tax rate (annual)</label>
+            <div class="slider-row">
+              <input type="range" id="b-tax-slider" min="0.3" max="3" step="0.1" value="1.2">
+              <div class="slider-value"><span id="b-tax-val">1.2</span>%</div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label">Expected home appreciation</label>
+            <div class="slider-row">
+              <input type="range" id="b-appr-slider" min="0" max="8" step="0.5" value="3">
+              <div class="slider-value"><span id="b-appr-val">3.0</span>%</div>
+            </div>
+            <div class="field-hint">Long-run U.S. average: 3-4%</div>
+          </div>
+        </div>
+
+        <div style="height: 16px;"></div>
+
+        <div class="panel">
+          <div class="panel-title">Renting Side</div>
+
+          <div class="field">
+            <label class="field-label">Monthly rent (comparable home)</label>
+            <div class="field-input-wrap">
+              <span class="field-prefix">$</span>
+              <input type="number" id="b-rent" value="2500" class="with-prefix" min="0" step="50">
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label">Annual rent increase</label>
+            <div class="slider-row">
+              <input type="range" id="b-rentinc-slider" min="0" max="8" step="0.5" value="3">
+              <div class="slider-value"><span id="b-rentinc-val">3.0</span>%</div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field-label">Investment return on saved down payment</label>
+            <div class="slider-row">
+              <input type="range" id="b-invret-slider" min="3" max="10" step="0.5" value="7">
+              <div class="slider-value"><span id="b-invret-val">7.0</span>%</div>
+            </div>
+            <div class="field-hint">What the renter earns by investing the down payment + monthly cost difference</div>
+          </div>
+
+          <div class="field">
+            <label class="field-label">Years you'll live there</label>
+            <div class="slider-row">
+              <input type="range" id="b-years-slider" min="2" max="30" step="1" value="10">
+              <div class="slider-value"><span id="b-years-val">10</span> yrs</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="result-hero" id="b-winner-hero">
+          <div class="result-label" id="b-winner-label">CALCULATING...</div>
+          <div class="result-num" id="b-winner">—</div>
+          <div class="result-sub" id="b-winner-sub">Net financial position after the holding period</div>
+        </div>
+
+        <div class="stat-grid" style="grid-template-columns: 1fr 1fr;">
+          <div class="stat-card" style="border-left: 3px solid var(--navy);">
+            <div class="label">Buying — Net Position</div>
+            <div class="value" id="b-buy-end">$0</div>
+            <div class="delta" id="b-buy-equity">Home equity + cash</div>
+          </div>
+          <div class="stat-card" style="border-left: 3px solid var(--gold);">
+            <div class="label">Renting — Net Position</div>
+            <div class="value gold" id="b-rent-end">$0</div>
+            <div class="delta" id="b-rent-invest">Invested portfolio</div>
+          </div>
+        </div>
+
+        <div class="chart-wrap" style="margin-top: 20px;">
+          <div class="chart-title">NET POSITION OVER TIME</div>
+          <svg class="chart" id="rent-chart" viewBox="0 0 600 260" preserveAspectRatio="xMidYMid meet"></svg>
+        </div>
+
+        <div class="insight" id="b-insight">
+          <div class="insight-label">WHAT THIS MISSES</div>
+          <p>This model captures the financial side. It cannot capture: the value of stability if you have kids in school, the flexibility cost of buying if your job might move, the psychological benefit of owning, the maintenance burden of owning, or the freedom of renting. The answer is sometimes that the math favors one but the life favors the other. That's fine. This is a tool, not a verdict.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TOOL 08: BACKDOOR ROTH CHECKLIST ===== -->
+  <section class="tool" id="tool-backdoor">
+    <div class="tool-header">
+      <div class="tool-eyebrow">TOOL 08 · ANNUAL CHECKLIST</div>
+      <h2 class="tool-title">Backdoor Roth <em>Annual Checklist</em></h2>
+      <p class="tool-desc">A month-by-month checklist for high earners who do the Backdoor Roth each year. Check off as you complete each step — your progress saves automatically in this browser.</p>
+    </div>
+
+    <div class="tool-body">
+      <div>
+        <div class="checklist-progress">
+          <div>
+            <div class="label">YOUR PROGRESS THIS YEAR</div>
+            <div class="num"><em id="bd-done">0</em> / <span id="bd-total">10</span> steps</div>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-bar-fill" id="bd-progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <ul class="checklist" id="bd-checklist">
+            <li data-id="verify">
+              <input type="checkbox">
+              <div class="item-content">
+                <div class="item-title">Verify your eligibility for the Backdoor Roth strategy <span class="item-month">JANUARY</span></div>
+                <div class="item-desc">Confirm your income exceeds the direct Roth IRA phase-out for 2026: $168K single / $252K MFJ. If below, contribute directly to a Roth IRA instead — simpler.</div>
+              </div>
+            </li>
+            <li data-id="prorata">
+              <input type="checkbox">
+              <div class="item-content">
+                <div class="item-title">Check for pretax IRA balances (the pro-rata rule trap) <span class="item-month">JANUARY</span></div>
+                <div class="item-desc">If you have any pretax balance in Traditional IRAs, SEP-IRAs, or SIMPLE IRAs, the IRS treats your conversion as proportionally pretax. Options: (a) roll those balances into your 401(k) if your plan allows, leaving the IRA at zero, or (b) talk to a CPA before proceeding.</div>
+              </div>
+            </li>
+            <li data-id="contribute">
+              <input type="checkbox">
+              <div class="item-content">
+                <div class="item-title">Contribute up to $7,500 to a Traditional IRA <span class="item-month">JAN-APR</span></div>
+                <div class="item-desc">For 2026, the contribution limit is $7,500 ($8,600 if 50+). This contribution is non-deductible because your income exceeds the deduction threshold. Leave it as cash — do not invest it yet.</div>
+              </div>
+            </li>
+            <li data-id="wait">
+              <input type="checkbox">
+              <div class="item-content">
+                <div class="item-title">Wait several days (optional caution) <span class="item-month">JAN-APR</span></div>
+                <div class="item-desc">Some advisors recommend waiting 1-7 days between the contribution and conversion to avoid any appearance of a "step transaction." Others convert the next day. The IRS has explicitly endorsed this strategy, so the waiting period is increasingly seen as unnecessary — but harmless.</div>
+              </div>
+            </li>
+            <li data-id="convert">
+              <input type="checkbox">
+              <div class="item-content">
+                <div class="item-title">Convert the Traditional IRA balance to a Roth IRA <span class="item-month">JAN-APR</span></div>
+                <div class="item-desc">Most brokerages (Fidelity, Vanguard, Schwab) have a "convert to Roth IRA" function in their interface. Convert the full balance. If you waited just a few days, the conversion will be essentially tax-free (no investment growth in the interim).</div>
+              </div>
+            </li>
+            <li data-id="invest">
+              <input type="checkbox">
+              <div class="item-content">
+                <div class="item-title">Invest the Roth IRA balance <span class="item-month">SAME WEEK</span></div>
+                <div class="item-desc">Now that the money is in the Roth IRA, invest it. A broad-market index ETF (VTI, ITOT, VOO) is the standard choice. This is where the decades of tax-free growth begin.</div>
+              </div>
+            </li>
+            <li data-id="document">
+              <input type="checkbox">
+              <div class="item-content">
+                <div class="item-title">Save the year-end statements <span class="item-month">DECEMBER</span></div>
+                <div class="item-desc">Print and save: Traditional IRA December 31 statement showing $0 balance, Roth IRA December 31 statement showing the conversion. You'll need these when filing.</div>
+              </div>
+            </li>
+            <li data-id="form-8606">
+              <input type="checkbox">
+              <div class="item-content">
+                <div class="item-title">File Form 8606 with your tax return <span class="item-month">TAX SEASON</span></div>
+                <div class="item-desc">Form 8606 reports both the non-deductible contribution (Part I) and the conversion (Part II). Most tax software handles this if you check the right boxes. If you skip Form 8606, the IRS may double-tax the conversion. Triple-check this is filed.</div>
+              </div>
+            </li>
+            <li data-id="verify-1099">
+              <input type="checkbox">
+              <div class="item-content">
+                <div class="item-title">Verify the 1099-R reflects the conversion <span class="item-month">JAN-FEB</span></div>
+                <div class="item-desc">Your IRA custodian will issue a 1099-R showing a distribution. The code in Box 7 should be "2" (early distribution, exception applies) if you're under 59½, indicating a conversion. Confirm with your CPA if the code or amount looks wrong.</div>
+              </div>
+            </li>
+            <li data-id="plan-next">
+              <input type="checkbox">
+              <div class="item-content">
+                <div class="item-title">Plan for next year <span class="item-month">DECEMBER</span></div>
+                <div class="item-desc">Set a calendar reminder for next January 2nd to repeat the process. This is an annual habit — the people who do it consistently for 15-20 years accumulate dramatic Roth balances despite never having qualified for direct Roth contributions.</div>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div style="margin-top: 16px; display:flex; gap:10px;">
+          <button id="bd-reset" style="background: transparent; border: 1px solid var(--rule); color: var(--muted); padding: 8px 14px; border-radius: 3px; cursor: pointer; font-family: inherit; font-size: 12px;">Reset for new year</button>
+        </div>
+
+        <div class="privacy-note">
+          Your checklist progress saves in this browser only. Open this page again next year to start fresh, or any time to pick up where you left off.
+        </div>
+      </div>
+
+      <div>
+        <div class="panel dark">
+          <div class="panel-title">Why this strategy matters</div>
+          <p style="font-size: 14.5px; line-height: 1.7; color: var(--cream); margin-bottom: 14px;">For a high earner who does the Backdoor Roth for 25 years, contributing $7,500 annually that grows at 7% real, the ending Roth balance is approximately <strong style="color: var(--gold); font-family: 'JetBrains Mono', monospace;">$475,000</strong> — entirely tax-free in retirement.</p>
+          <p style="font-size: 14.5px; line-height: 1.7; color: var(--cream); margin-bottom: 14px;">The same contributions in a taxable brokerage, after capital gains and dividend taxes over the decades, end up roughly <strong style="color: var(--gold); font-family: 'JetBrains Mono', monospace;">$120,000-$180,000 lower</strong>. That's six figures of tax savings — earned by doing this checklist once a year.</p>
+          <p style="font-size: 13px; color: rgba(245,239,226,0.7); line-height: 1.65; font-style: italic; font-family: 'Playfair Display', serif;">"Most high earners who could be doing this never start, because no one explained that they could. The wealth difference at retirement is, quite literally, the cost of not having read the right chapter."</p>
+        </div>
+
+        <div class="insight sage" style="margin-top: 20px;">
+          <div class="insight-label">A NOTE OF CAUTION</div>
+          <p>If you have a large existing Traditional IRA balance from a prior 401(k) rollover, the pro-rata rule will tax most of your conversion. Before starting the Backdoor Roth: either roll those balances back into a 401(k) (if your plan permits), or consult a CPA about whether the strategy makes sense in your specific situation. This is the single most common mistake people make with the Backdoor Roth — and the most expensive one.</p>
+        </div>
+
+        <div class="insight" style="margin-top: 16px;">
+          <div class="insight-label">WHAT TO BRING TO YOUR CPA</div>
+          <p>If you've never done this before: bring a copy of this checklist, your most recent 401(k) and IRA statements, and last year's tax return. Ask: "I want to do a Backdoor Roth this year. Do I have any pretax IRA balances that would trigger the pro-rata rule? Can you help me file Form 8606 correctly?" A competent CPA will know this strategy. If yours doesn't, that's information about your CPA.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-quote">
+    The numbers tell the truth, eventually. The patient investor finds the right side of that truth.
+  </div>
+  <div>The Wealth Toolkit · Companion to The Quiet Fortune · 2026 Edition</div>
+  <div class="disclaimer">
+    These calculators reflect U.S. tax law and IRS limits as of early 2026 (per Notice 2025-67, Revenue Procedure 2025-32). They are educational tools, not financial advice. Calculations use simplified models — your real situation has complexities these tools cannot capture. Always verify current limits at irs.gov and consult a licensed CPA or fee-only fiduciary advisor before making decisions that affect significant money.
+  </div>
+</footer>
+
+<script>
+  // ============================================================
+  // TAB NAVIGATION
+  // ============================================================
+  const tabs = document.querySelectorAll('.tool-tab');
+  const tools = document.querySelectorAll('.tool');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const toolId = tab.dataset.tool;
+      tabs.forEach(t => t.classList.remove('active'));
+      tools.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById('tool-' + toolId).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  // ============================================================
+  // UTILITY: format currency
+  // ============================================================
+  function fmt(n) {
+    if (n === null || n === undefined || isNaN(n)) return '$0';
+    if (Math.abs(n) >= 1e9) return '$' + (n / 1e9).toFixed(2) + 'B';
+    if (Math.abs(n) >= 1e6) return '$' + (n / 1e6).toFixed(2) + 'M';
+    if (Math.abs(n) >= 1e3) return '$' + Math.round(n).toLocaleString('en-US');
+    return '$' + Math.round(n).toLocaleString('en-US');
+  }
+  function fmtFull(n) {
+    if (n === null || n === undefined || isNaN(n)) return '$0';
+    return '$' + Math.round(n).toLocaleString('en-US');
+  }
+  function fmtPct(n) {
+    if (n === null || n === undefined || isNaN(n)) return '0%';
+    return Math.round(n) + '%';
+  }
+
+  // ============================================================
+  // SIMPLE STORAGE WRAPPER (auto-save in browser)
+  // ============================================================
+  const store = {
+    get(k, fb) {
+      try {
+        const v = localStorage.getItem('wtk:' + k);
+        return v ? JSON.parse(v) : fb;
+      } catch (e) { return fb; }
+    },
+    set(k, v) {
+      try { localStorage.setItem('wtk:' + k, JSON.stringify(v)); } catch (e) {}
+    },
+    clear(k) {
+      try { localStorage.removeItem('wtk:' + k); } catch (e) {}
+    }
+  };
+
+  // ============================================================
+  // TOOL 01: NET WORTH TRACKER
+  // ============================================================
+  const ASSET_CATEGORIES = ['Cash & Savings', 'Investments (401k, IRA, brokerage)', 'Real Estate', 'Other'];
+  const LIQUID_KEYWORDS = ['cash', 'savings', 'checking', 'money market', 'cd'];
+  const INVESTED_KEYWORDS = ['401', '403', 'ira', 'roth', 'brokerage', 'invest', 'stock', 'etf', 'hsa', 'index'];
+  const RE_KEYWORDS = ['home', 'house', 'property', 'real estate', 'rental', 'condo'];
+
+  function defaultAssets() {
+    return [
+      { name: 'Checking & Savings', value: 0 },
+      { name: '401(k) / 403(b)', value: 0 },
+      { name: 'Roth IRA', value: 0 },
+      { name: 'Brokerage Account', value: 0 }
+    ];
+  }
+  function defaultLiabilities() {
+    return [
+      { name: 'Credit Card Debt', value: 0 },
+      { name: 'Mortgage', value: 0 }
+    ];
+  }
+
+  let nwAssets = store.get('nw_assets', defaultAssets());
+  let nwLiabilities = store.get('nw_liabilities', defaultLiabilities());
+
+  function renderNetWorth() {
+    const assetsList = document.getElementById('assets-list');
+    const liabList = document.getElementById('liabilities-list');
+    assetsList.innerHTML = '';
+    liabList.innerHTML = '';
+
+    nwAssets.forEach((a, i) => {
+      const row = document.createElement('div');
+      row.className = 'line-item';
+      row.innerHTML = `
+        <input type="text" value="${escapeHtml(a.name)}" data-i="${i}" data-type="asset-name">
+        <input type="number" value="${a.value || 0}" min="0" step="100" data-i="${i}" data-type="asset-value">
+        <button class="remove-btn" data-i="${i}" data-remove="asset" title="Remove">×</button>
+      `;
+      assetsList.appendChild(row);
+    });
+
+    nwLiabilities.forEach((l, i) => {
+      const row = document.createElement('div');
+      row.className = 'line-item';
+      row.innerHTML = `
+        <input type="text" value="${escapeHtml(l.name)}" data-i="${i}" data-type="liab-name">
+        <input type="number" value="${l.value || 0}" min="0" step="100" data-i="${i}" data-type="liab-value">
+        <button class="remove-btn" data-i="${i}" data-remove="liab" title="Remove">×</button>
+      `;
+      liabList.appendChild(row);
+    });
+
+    bindNetWorthInputs();
+    updateNetWorthTotals();
+  }
+
+  function bindNetWorthInputs() {
+    document.querySelectorAll('[data-type="asset-name"]').forEach(el => {
+      el.oninput = () => {
+        nwAssets[+el.dataset.i].name = el.value;
+        saveNetWorth(); updateNetWorthTotals();
+      };
+    });
+    document.querySelectorAll('[data-type="asset-value"]').forEach(el => {
+      el.oninput = () => {
+        nwAssets[+el.dataset.i].value = parseFloat(el.value) || 0;
+        saveNetWorth(); updateNetWorthTotals();
+      };
+    });
+    document.querySelectorAll('[data-type="liab-name"]').forEach(el => {
+      el.oninput = () => {
+        nwLiabilities[+el.dataset.i].name = el.value;
+        saveNetWorth(); updateNetWorthTotals();
+      };
+    });
+    document.querySelectorAll('[data-type="liab-value"]').forEach(el => {
+      el.oninput = () => {
+        nwLiabilities[+el.dataset.i].value = parseFloat(el.value) || 0;
+        saveNetWorth(); updateNetWorthTotals();
+      };
+    });
+    document.querySelectorAll('[data-remove="asset"]').forEach(el => {
+      el.onclick = () => {
+        nwAssets.splice(+el.dataset.i, 1);
+        saveNetWorth(); renderNetWorth();
+      };
+    });
+    document.querySelectorAll('[data-remove="liab"]').forEach(el => {
+      el.onclick = () => {
+        nwLiabilities.splice(+el.dataset.i, 1);
+        saveNetWorth(); renderNetWorth();
+      };
+    });
+  }
+
+  function saveNetWorth() {
+    store.set('nw_assets', nwAssets);
+    store.set('nw_liabilities', nwLiabilities);
+  }
+
+  function categorize(name) {
+    const n = name.toLowerCase();
+    if (LIQUID_KEYWORDS.some(k => n.includes(k))) return 'liquid';
+    if (INVESTED_KEYWORDS.some(k => n.includes(k))) return 'invested';
+    if (RE_KEYWORDS.some(k => n.includes(k))) return 'realestate';
+    return 'other';
+  }
+
+  function updateNetWorthTotals() {
+    const totalAssets = nwAssets.reduce((s, a) => s + (a.value || 0), 0);
+    const totalLiab = nwLiabilities.reduce((s, l) => s + (l.value || 0), 0);
+    const net = totalAssets - totalLiab;
+
+    document.getElementById('assets-total').textContent = fmtFull(totalAssets);
+    document.getElementById('liabilities-total').textContent = fmtFull(totalLiab);
+    document.getElementById('networth-result').textContent = net >= 0 ? fmtFull(net) : '-' + fmtFull(Math.abs(net));
+
+    let sub = 'Add some assets and liabilities to begin';
+    if (totalAssets > 0 || totalLiab > 0) {
+      if (net < 0) sub = 'Negative net worth — focus on debt reduction first';
+      else if (net < 25000) sub = 'Foundation phase — keep building';
+      else if (net < 100000) sub = 'Past the first $100K — the hardest psychological milestone';
+      else if (net < 500000) sub = 'Steady accumulation — momentum building';
+      else if (net < 1000000) sub = 'Approaching the first million';
+      else if (net < 5000000) sub = 'Established wealth — focus shifts to optimization';
+      else sub = 'High net worth — different rules apply';
+    }
+    document.getElementById('networth-sub').textContent = sub;
+
+    let liquid = 0, invested = 0, re = 0;
+    nwAssets.forEach(a => {
+      const cat = categorize(a.name);
+      if (cat === 'liquid') liquid += a.value || 0;
+      else if (cat === 'invested') invested += a.value || 0;
+      else if (cat === 'realestate') re += a.value || 0;
+    });
+
+    document.getElementById('liquid-value').textContent = fmtFull(liquid);
+    document.getElementById('invested-value').textContent = fmtFull(invested);
+    document.getElementById('re-value').textContent = fmtFull(re);
+    document.getElementById('liquid-pct').textContent = totalAssets > 0 ? Math.round(liquid/totalAssets*100) + '% of assets' : '—';
+    document.getElementById('invested-pct').textContent = totalAssets > 0 ? Math.round(invested/totalAssets*100) + '% of assets' : '—';
+    document.getElementById('re-pct').textContent = totalAssets > 0 ? Math.round(re/totalAssets*100) + '% of assets' : '—';
+
+    const dta = totalAssets > 0 ? (totalLiab / totalAssets) * 100 : 0;
+    document.getElementById('dta-ratio').textContent = Math.round(dta) + '%';
+    const dtaEl = document.getElementById('dta-note');
+    if (totalAssets === 0) dtaEl.textContent = 'Add assets to calculate';
+    else if (dta < 35) dtaEl.textContent = 'Healthy: below 35%';
+    else if (dta < 60) dtaEl.textContent = 'Moderate — work to reduce';
+    else dtaEl.textContent = 'High — debt reduction priority';
+
+    let insightText = 'Most Americans don\'t know their net worth within $50,000. Knowing yours — exactly, updated quarterly — is itself a meaningful financial skill. Welcome to the small minority who track this.';
+    if (net > 100000 && invested / Math.max(1, totalAssets) < 0.4) {
+      insightText = 'Your invested assets are a smaller share of your total than is ideal. Cash and home equity don\'t compound the way invested assets do. Consider whether some of your cash should be moved into long-term investments.';
+    } else if (totalLiab > totalAssets * 0.6) {
+      insightText = 'Your debt-to-asset ratio is high. Before adding new investments, consider an aggressive debt-reduction plan — every dollar of debt at 7%+ interest is a guaranteed negative return.';
+    } else if (invested > 250000) {
+      insightText = 'You\'ve crossed into the territory where compounding does serious work for you. The next $250K typically arrives faster than the first did. Stay the course.';
+    }
+    document.getElementById('networth-insight-text').textContent = insightText;
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+
+  document.getElementById('add-asset').onclick = () => {
+    nwAssets.push({ name: 'New asset', value: 0 });
+    saveNetWorth(); renderNetWorth();
+  };
+  document.getElementById('add-liability').onclick = () => {
+    nwLiabilities.push({ name: 'New liability', value: 0 });
+    saveNetWorth(); renderNetWorth();
+  };
+  document.getElementById('clear-networth').onclick = () => {
+    if (!confirm('Clear all net worth data? This cannot be undone.')) return;
+    nwAssets = defaultAssets();
+    nwLiabilities = defaultLiabilities();
+    saveNetWorth();
+    renderNetWorth();
+  };
+
+  renderNetWorth();
+
+  // ============================================================
+  // TOOL 02: PRIORITY DECISION TREE
+  // ============================================================
+  const decisions = {};
+  document.querySelectorAll('.decision-question').forEach(q => {
+    const qId = q.dataset.q;
+    q.querySelectorAll('.answers button').forEach(btn => {
+      btn.onclick = () => {
+        q.querySelectorAll('.answers button').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        q.classList.add('answered');
+        decisions[qId] = btn.dataset.value;
+        evaluatePriority();
+      };
+    });
+  });
+
+  function evaluatePriority() {
+    if (Object.keys(decisions).length < 5) {
+      document.getElementById('priority-result').style.display = 'none';
+      document.getElementById('priority-placeholder').style.display = 'block';
+      return;
+    }
+    document.getElementById('priority-placeholder').style.display = 'none';
+    document.getElementById('priority-result').style.display = 'block';
+
+    const priorities = [];
+    let primaryInsight = '';
+
+    if (decisions.emergency === 'no') {
+      priorities.push({
+        title: 'Build a starter emergency fund first',
+        detail: 'Get to $1,000 in a high-yield savings account before anything else. This is the foundation that prevents the next flat tire from becoming a credit card balance.'
+      });
+      primaryInsight = 'Until you have at least a $1,000 cushion, every other optimization is fragile. A single unexpected expense without this buffer can derail months of progress.';
+    } else if (decisions.hidebt === 'yes') {
+      priorities.push({
+        title: 'Pay down high-interest debt aggressively',
+        detail: 'Anything above ~7% (especially credit cards at 18-29%) is a guaranteed negative return that destroys any investment gains. Paying off a 22% balance is mathematically a 22% return — better than any market.'
+      });
+      primaryInsight = 'High-interest debt is the most expensive financial burden in America. A 24% credit card balance compounds against you faster than any reasonable investment compounds for you. Eliminate it first.';
+    } else if (decisions.match === 'not-capturing') {
+      priorities.push({
+        title: 'Contribute enough 401(k) to capture the full employer match',
+        detail: 'The match is a 100% return on the matched portion. It\'s the single highest-return investment you will ever make, and it disappears every paycheck you don\'t take it.'
+      });
+      primaryInsight = 'The employer match is free money. Every paycheck you don\'t capture it is a permanent salary cut you\'re voluntarily agreeing to. Fix this within the next two weeks.';
+    } else {
+      // Past the foundation. Now we sort by tax efficiency.
+      if (decisions.hsa === 'yes-not-maxed') {
+        priorities.push({
+          title: 'Max your HSA',
+          detail: 'The HSA is the only account in America with triple tax advantages. 2026 limits: $4,400 self-only, $8,750 family. Invest the balance, save medical receipts, treat it as stealth retirement money.'
+        });
+      }
+
+      // Roth IRA vs Traditional IRA based on income
+      if (decisions.income === 'low') {
+        priorities.push({
+          title: 'Max a Roth IRA ($7,500 in 2026)',
+          detail: 'At your current bracket, paying tax now and never again is the right bet. Decades of tax-free growth await.'
+        });
+      } else if (decisions.income === 'mid') {
+        priorities.push({
+          title: 'Max a Roth IRA ($7,500 in 2026)',
+          detail: 'You may be close to the Roth phase-out — verify your MAGI. If above $168K single / $252K MFJ, switch to the Backdoor Roth technique.'
+        });
+      } else {
+        priorities.push({
+          title: 'Backdoor Roth IRA ($7,500 in 2026)',
+          detail: 'You earn too much for direct Roth contributions. Use the Backdoor Roth: non-deductible Traditional IRA contribution, then convert to Roth. Verify no pre-tax IRA balances first (pro-rata rule).'
+        });
+      }
+
+      priorities.push({
+        title: 'Continue maxing your 401(k) to $24,500',
+        detail: 'After capturing the match and funding IRA, return to the 401(k) and fill up to the 2026 employee limit. If your bracket is high, default to Traditional for the tax deduction now.'
+      });
+
+      if (decisions.emergency === 'starter') {
+        priorities.push({
+          title: 'Build a full emergency fund (3-6 months expenses)',
+          detail: 'In a high-yield savings or short-term Treasuries. This buffer is what lets you weather a job loss without selling investments at the worst time.'
+        });
+      }
+
+      if (decisions.income === 'high') {
+        priorities.push({
+          title: 'Investigate the Mega Backdoor Roth',
+          detail: 'Ask your benefits administrator whether your 401(k) plan permits after-tax contributions beyond $24,500 and in-plan Roth conversions. If yes, you can move tens of thousands more annually into Roth.'
+        });
+      }
+
+      priorities.push({
+        title: 'Taxable brokerage account',
+        detail: 'After every tax-advantaged container is filled, additional savings go here. Hold tax-efficient broad-market index ETFs (VTI, ITOT, VOO) for minimal drag.'
+      });
+
+      primaryInsight = 'You\'ve cleared the foundational hurdles — emergency fund and employer match. Now the goal is to use tax-advantaged containers in order of after-tax return: HSA (triple tax-free), then Roth/Traditional IRA, then 401(k) to the max, then advanced strategies if available.';
+    }
+
+    const list = document.getElementById('priority-list');
+    list.innerHTML = priorities.map((p, i) =>
+      `<li><strong>${i + 1}. ${escapeHtml(p.title)}</strong><br><span style="font-size:13px; color:var(--ink); line-height:1.6;">${escapeHtml(p.detail)}</span></li>`
+    ).join('');
+
+    document.getElementById('priority-insight-text').textContent = primaryInsight;
+  }
+
+  // ============================================================
+  // TOOL 03: COMPOUND INTEREST
+  // ============================================================
+  const cReturnSlider = document.getElementById('c-return-slider');
+  const cYearsSlider = document.getElementById('c-years-slider');
+  const cStart = document.getElementById('c-start');
+  const cMonthly = document.getElementById('c-monthly');
+
+  function updateCompound() {
+    const start = parseFloat(cStart.value) || 0;
+    const monthly = parseFloat(cMonthly.value) || 0;
+    const ret = parseFloat(cReturnSlider.value) / 100;
+    const years = parseInt(cYearsSlider.value);
+
+    document.getElementById('c-return-val').textContent = (ret * 100).toFixed(1);
+    document.getElementById('c-years-val').textContent = years;
+
+    const monthlyRate = ret / 12;
+    const months = years * 12;
+    const series = [];
+    let balance = start;
+    series.push({ year: 0, balance: balance, contributed: start });
+    let contributed = start;
+    for (let m = 1; m <= months; m++) {
+      balance = balance * (1 + monthlyRate) + monthly;
+      contributed += monthly;
+      if (m % 12 === 0) {
+        series.push({ year: m / 12, balance, contributed });
+      }
+    }
+    const ending = series[series.length - 1].balance;
+    const totalContrib = series[series.length - 1].contributed;
+    const growth = ending - totalContrib;
+    const multiple = totalContrib > 0 ? ending / totalContrib : 0;
+    const effectiveAnnual = years > 0 ? growth / years : 0;
+
+    document.getElementById('c-result').textContent = fmt(ending);
+    document.getElementById('c-contributed').textContent = fmt(totalContrib);
+    document.getElementById('c-growth').textContent = fmt(growth);
+    document.getElementById('c-multiple').textContent = multiple.toFixed(2) + '×';
+    document.getElementById('c-effective').textContent = fmt(effectiveAnnual) + '/yr';
+
+    let sub = 'Patience compounded';
+    if (years >= 30 && growth > totalContrib) sub = 'More than half of this came from compounding alone';
+    else if (years >= 20) sub = 'The patient builder\'s reward';
+    document.getElementById('c-result-sub').textContent = sub;
+
+    const insightEl = document.getElementById('c-insight-text');
+    if (growth > totalContrib * 2) {
+      insightEl.textContent = `In ${years} years, the market did roughly ${multiple.toFixed(1)}× the work you did. You contributed ${fmt(totalContrib)}; growth added ${fmt(growth)}. This is why "time in market" beats "timing the market" — compounding is the unfair advantage available to whoever can simply wait.`;
+    } else if (growth > totalContrib) {
+      insightEl.textContent = `Growth (${fmt(growth)}) exceeded your contributions (${fmt(totalContrib)}). The portfolio is now doing more work than you are. This crossover usually happens around year 12-15 of consistent investing.`;
+    } else {
+      insightEl.textContent = `You're still in the contribution-dominant phase. Most of this balance is money you put in. The growth phase — where compounding overtakes contribution — accelerates after roughly year 15. Patience.`;
+    }
+
+    drawCompoundChart(series);
+  }
+
+  function drawCompoundChart(series) {
+    const svg = document.getElementById('compound-chart');
+    const w = 600, h = 280, pad = { t: 20, r: 20, b: 30, l: 60 };
+    const innerW = w - pad.l - pad.r;
+    const innerH = h - pad.t - pad.b;
+    const maxVal = Math.max(...series.map(s => s.balance), 1);
+    const xScale = i => pad.l + (i / (series.length - 1)) * innerW;
+    const yScale = v => pad.t + innerH - (v / maxVal) * innerH;
+
+    const balancePath = series.map((s, i) => `${i === 0 ? 'M' : 'L'} ${xScale(i)} ${yScale(s.balance)}`).join(' ');
+    const balanceArea = balancePath + ` L ${xScale(series.length - 1)} ${pad.t + innerH} L ${xScale(0)} ${pad.t + innerH} Z`;
+    const contribPath = series.map((s, i) => `${i === 0 ? 'M' : 'L'} ${xScale(i)} ${yScale(s.contributed)}`).join(' ');
+
+    // Y-axis labels (4 levels)
+    const yLabels = [];
+    for (let i = 0; i <= 4; i++) {
+      const v = (maxVal / 4) * i;
+      const y = yScale(v);
+      yLabels.push(`<line x1="${pad.l}" y1="${y}" x2="${w - pad.r}" y2="${y}" stroke="#d4c7a8" stroke-width="0.5" opacity="0.5"/>`);
+      yLabels.push(`<text x="${pad.l - 8}" y="${y + 4}" text-anchor="end" font-family="JetBrains Mono" font-size="10" fill="#6e6450">${fmt(v)}</text>`);
+    }
+
+    // X-axis labels (every ~5 years)
+    const xLabels = [];
+    const lastYear = series[series.length - 1].year;
+    const xStep = lastYear <= 10 ? 2 : lastYear <= 25 ? 5 : 10;
+    for (let y = 0; y <= lastYear; y += xStep) {
+      const idx = series.findIndex(s => s.year === y);
+      if (idx >= 0) {
+        const x = xScale(idx);
+        xLabels.push(`<text x="${x}" y="${h - 8}" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#6e6450">Yr ${y}</text>`);
+      }
+    }
+
+    svg.innerHTML = `
+      ${yLabels.join('')}
+      <path d="${balanceArea}" fill="#c9a961" opacity="0.18"/>
+      <path d="${balancePath}" stroke="#c9a961" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+      <path d="${contribPath}" stroke="#0f1e3a" stroke-width="1.8" fill="none" stroke-dasharray="4 3" opacity="0.7"/>
+      ${xLabels.join('')}
+      <g transform="translate(${pad.l + 12}, ${pad.t + 12})">
+        <rect x="0" y="0" width="120" height="44" fill="#faf6ea" stroke="#d4c7a8" stroke-width="0.5" rx="2"/>
+        <line x1="8" y1="14" x2="28" y2="14" stroke="#c9a961" stroke-width="2.5"/>
+        <text x="34" y="17" font-family="Inter" font-size="11" fill="#0f1e3a">Balance</text>
+        <line x1="8" y1="30" x2="28" y2="30" stroke="#0f1e3a" stroke-width="1.8" stroke-dasharray="3 2" opacity="0.7"/>
+        <text x="34" y="33" font-family="Inter" font-size="11" fill="#0f1e3a">Contributed</text>
+      </g>
+    `;
+  }
+
+  cReturnSlider.addEventListener('input', updateCompound);
+  cYearsSlider.addEventListener('input', updateCompound);
+  cStart.addEventListener('input', updateCompound);
+  cMonthly.addEventListener('input', updateCompound);
+  updateCompound();
+
+  // ============================================================
+  // TOOL 04: FIRE NUMBER
+  // ============================================================
+  const fSpending = document.getElementById('f-spending');
+  const fCurrent = document.getElementById('f-current');
+  const fSavings = document.getElementById('f-savings');
+  const fReturnSlider = document.getElementById('f-return-slider');
+
+  function getSWR() {
+    return parseFloat(document.querySelector('input[name="swr"]:checked').value);
+  }
+
+  function updateFire() {
+    const spending = parseFloat(fSpending.value) || 0;
+    const current = parseFloat(fCurrent.value) || 0;
+    const annualSavings = parseFloat(fSavings.value) || 0;
+    const realReturn = parseFloat(fReturnSlider.value) / 100;
+    const swr = getSWR() / 100;
+
+    document.getElementById('f-return-val').textContent = (realReturn * 100).toFixed(1);
+
+    const fireNumber = spending / swr;
+    const progressPct = fireNumber > 0 ? Math.min(100, (current / fireNumber) * 100) : 0;
+
+    // Years to FIRE: solve FV equation
+    // FV = PV*(1+r)^n + PMT*((1+r)^n - 1)/r
+    // We need n such that FV >= fireNumber
+    let years = 0;
+    let balance = current;
+    const maxYears = 80;
+    const series = [{ year: 0, balance }];
+    while (balance < fireNumber && years < maxYears) {
+      balance = balance * (1 + realReturn) + annualSavings;
+      years++;
+      series.push({ year: years, balance });
+    }
+
+    // Coast FIRE: amount needed today that, if left to compound for (65 - currentAge) years, equals FIRE number
+    // We assume target age 65, and current age inferred from years-to-fire as a proxy; let's just use 30 years horizon
+    const coastYears = 30; // reasonable default
+    const coastFire = fireNumber / Math.pow(1 + realReturn, coastYears);
+
+    document.getElementById('fire-number').textContent = fmt(fireNumber);
+    document.getElementById('fire-years').textContent = years >= maxYears ? '40+' : years + ' yrs';
+    document.getElementById('coast-fire').textContent = fmt(coastFire);
+    document.getElementById('fire-progress').textContent = Math.round(progressPct) + '%';
+    document.getElementById('fire-monthly').textContent = fmt(spending / 12);
+
+    const yearsNote = document.getElementById('fire-years-note');
+    if (years >= maxYears) yearsNote.textContent = 'Increase savings or adjust spending';
+    else if (years <= 10) yearsNote.textContent = 'Close to financial independence';
+    else if (years <= 20) yearsNote.textContent = 'Steady accumulation';
+    else yearsNote.textContent = 'Long but achievable';
+
+    const progressNote = document.getElementById('fire-progress-note');
+    if (progressPct === 0) progressNote.textContent = 'Starting line';
+    else if (progressPct < 10) progressNote.textContent = 'Foundation phase';
+    else if (progressPct < 25) progressNote.textContent = 'Early momentum';
+    else if (progressPct < 50) progressNote.textContent = 'Past the hardest part';
+    else if (progressPct < 75) progressNote.textContent = 'Acceleration';
+    else if (progressPct < 100) progressNote.textContent = 'Final approach';
+    else progressNote.textContent = 'FIRE reached';
+
+    drawFireChart(series, fireNumber);
+  }
+
+  function drawFireChart(series, target) {
+    const svg = document.getElementById('fire-chart');
+    const w = 600, h = 280, pad = { t: 20, r: 20, b: 30, l: 70 };
+    const innerW = w - pad.l - pad.r;
+    const innerH = h - pad.t - pad.b;
+    const maxVal = Math.max(target * 1.1, ...series.map(s => s.balance), 1);
+    const xScale = i => pad.l + (series.length > 1 ? (i / (series.length - 1)) * innerW : 0);
+    const yScale = v => pad.t + innerH - (v / maxVal) * innerH;
+
+    const balancePath = series.map((s, i) => `${i === 0 ? 'M' : 'L'} ${xScale(i)} ${yScale(s.balance)}`).join(' ');
+    const targetY = yScale(target);
+
+    const yLabels = [];
+    for (let i = 0; i <= 4; i++) {
+      const v = (maxVal / 4) * i;
+      const y = yScale(v);
+      yLabels.push(`<line x1="${pad.l}" y1="${y}" x2="${w - pad.r}" y2="${y}" stroke="#d4c7a8" stroke-width="0.5" opacity="0.5"/>`);
+      yLabels.push(`<text x="${pad.l - 8}" y="${y + 4}" text-anchor="end" font-family="JetBrains Mono" font-size="10" fill="#6e6450">${fmt(v)}</text>`);
+    }
+
+    const xLabels = [];
+    const lastYear = series[series.length - 1].year;
+    const xStep = lastYear <= 10 ? 2 : lastYear <= 25 ? 5 : 10;
+    for (let y = 0; y <= lastYear; y += xStep) {
+      const idx = series.findIndex(s => s.year === y);
+      if (idx >= 0) {
+        const x = xScale(idx);
+        xLabels.push(`<text x="${x}" y="${h - 8}" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#6e6450">Yr ${y}</text>`);
+      }
+    }
+
+    svg.innerHTML = `
+      ${yLabels.join('')}
+      <line x1="${pad.l}" y1="${targetY}" x2="${w - pad.r}" y2="${targetY}" stroke="#a8472a" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.7"/>
+      <text x="${w - pad.r - 8}" y="${targetY - 6}" text-anchor="end" font-family="JetBrains Mono" font-size="10" fill="#a8472a" font-weight="600">FIRE: ${fmt(target)}</text>
+      <path d="${balancePath} L ${xScale(series.length - 1)} ${pad.t + innerH} L ${xScale(0)} ${pad.t + innerH} Z" fill="#c9a961" opacity="0.18"/>
+      <path d="${balancePath}" stroke="#c9a961" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+      ${xLabels.join('')}
+    `;
+  }
+
+  [fSpending, fCurrent, fSavings, fReturnSlider].forEach(el => el.addEventListener('input', updateFire));
+  document.querySelectorAll('input[name="swr"]').forEach(el => el.addEventListener('change', updateFire));
+  updateFire();
+
+  // ============================================================
+  // TOOL 05: TAX-ADVANTAGED MAXER
+  // ============================================================
+  // 2026 IRS limits — verified from Notice 2025-67 and Rev. Proc. 2025-19
+  const L26 = {
+    k401_employee: 24500,
+    k401_catchup_50: 8000,
+    k401_catchup_60to63: 11250,
+    k401_total_cap: 72000,
+    ira: 7500,
+    ira_catchup: 1100,
+    hsa_self: 4400,
+    hsa_family: 8750,
+    hsa_catchup: 1000,
+    roth_phaseout_single_low: 153000,
+    roth_phaseout_single_high: 168000,
+    roth_phaseout_mfj_low: 242000,
+    roth_phaseout_mfj_high: 252000
+  };
+
+  // 2026 federal tax brackets (approximate, simplified for marginal calculation)
+  // Per Rev. Proc. 2025-32
+  const BRACKETS_2026 = {
+    single: [
+      { rate: 0.10, upTo: 12400 },
+      { rate: 0.12, upTo: 50400 },
+      { rate: 0.22, upTo: 105700 },
+      { rate: 0.24, upTo: 201775 },
+      { rate: 0.32, upTo: 256225 },
+      { rate: 0.35, upTo: 640600 },
+      { rate: 0.37, upTo: Infinity }
+    ],
+    mfj: [
+      { rate: 0.10, upTo: 24800 },
+      { rate: 0.12, upTo: 100800 },
+      { rate: 0.22, upTo: 211400 },
+      { rate: 0.24, upTo: 403550 },
+      { rate: 0.32, upTo: 512450 },
+      { rate: 0.35, upTo: 768700 },
+      { rate: 0.37, upTo: Infinity }
+    ]
+  };
+  const STD_DED = { single: 16100, mfj: 32200 };
+
+  function getMarginalRate(income, filing) {
+    const taxable = Math.max(0, income - STD_DED[filing]);
+    const brackets = BRACKETS_2026[filing];
+    for (const b of brackets) {
+      if (taxable <= b.upTo) return b.rate;
+    }
+    return 0.37;
+  }
+
+  function getIRATypeForUser(income, filing) {
+    // Returns 'roth' / 'backdoor' / 'partial'
+    const low = filing === 'single' ? L26.roth_phaseout_single_low : L26.roth_phaseout_mfj_low;
+    const high = filing === 'single' ? L26.roth_phaseout_single_high : L26.roth_phaseout_mfj_high;
+    if (income < low) return 'roth';
+    if (income >= high) return 'backdoor';
+    return 'partial';
+  }
+
+  function updateMaxer() {
+    const filing = document.querySelector('input[name="m-filing"]:checked').value;
+    const age = parseInt(document.getElementById('m-age').value) || 35;
+    const income = parseFloat(document.getElementById('m-income').value) || 0;
+    const hsaType = document.querySelector('input[name="m-hsa"]:checked').value;
+    const mega = document.querySelector('input[name="m-mega"]:checked').value === 'yes';
+    const match = parseFloat(document.getElementById('m-match').value) || 0;
+
+    const marginalRate = getMarginalRate(income, filing);
+
+    // Calculate caps
+    const k401Employee = L26.k401_employee + (age >= 60 && age <= 63 ? L26.k401_catchup_60to63 : age >= 50 ? L26.k401_catchup_50 : 0);
+    const iraLimit = L26.ira + (age >= 50 ? L26.ira_catchup : 0);
+    const hsaLimit = hsaType === 'self' ? L26.hsa_self : hsaType === 'family' ? L26.hsa_family : 0;
+    const hsaWithCatchup = hsaLimit + (hsaType !== 'none' && age >= 55 ? L26.hsa_catchup : 0);
+
+    // Mega backdoor capacity: total 401(k) cap minus employee deferral minus employer match
+    const megaRoom = mega ? Math.max(0, L26.k401_total_cap - k401Employee - match) : 0;
+
+    const total = k401Employee + match + iraLimit + hsaWithCatchup + megaRoom;
+    const taxSaved = (k401Employee + iraLimit + hsaWithCatchup) * marginalRate;
+
+    document.getElementById('m-total').textContent = fmt(total);
+    document.getElementById('m-tax-saved').textContent = fmt(taxSaved);
+    document.getElementById('m-bracket').textContent = (marginalRate * 100).toFixed(0) + '%';
+
+    const iraType = getIRATypeForUser(income, filing);
+    const iraLabel = iraType === 'roth' ? 'Roth IRA (direct)' : iraType === 'backdoor' ? 'Backdoor Roth IRA' : 'Roth IRA (partial — verify MAGI)';
+
+    const breakdown = [
+      { label: '401(k) employee contribution', amt: k401Employee, note: age >= 60 && age <= 63 ? 'Includes $11,250 super catch-up' : age >= 50 ? 'Includes $8,000 catch-up' : '' },
+      { label: 'Employer 401(k) match', amt: match, note: 'Free money — 100% return' },
+      { label: 'HSA contribution', amt: hsaWithCatchup, note: hsaType === 'none' ? 'Not on HDHP' : hsaType === 'self' ? 'Self-only HDHP' : 'Family HDHP' },
+      { label: iraLabel, amt: iraLimit, note: 'Phased: single $153K-$168K, MFJ $242K-$252K' },
+      { label: 'Mega Backdoor Roth (if plan allows)', amt: megaRoom, note: mega ? 'After-tax contributions + in-plan conversion' : 'Plan does not allow / unsure' }
+    ];
+
+    document.getElementById('m-breakdown').innerHTML = breakdown
+      .filter(b => b.amt > 0 || b.label.includes('Mega') || b.label.includes('HSA'))
+      .map(b => `
+        <div style="display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px dashed var(--rule);">
+          <div style="flex:1;">
+            <div style="font-size: 14px; color: var(--navy); font-weight: 500;">${b.label}</div>
+            ${b.note ? `<div style="font-size: 11.5px; color: var(--muted); margin-top: 2px;">${b.note}</div>` : ''}
+          </div>
+          <div style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: ${b.amt > 0 ? 'var(--navy)' : 'var(--muted)'}; font-weight: 600;">${b.amt > 0 ? fmt(b.amt) : '—'}</div>
+        </div>
+      `).join('');
+
+    // Insight
+    let insight = '';
+    if (total < 30000) {
+      insight = `At your income, you have ${fmt(total)} of tax-advantaged capacity. The 401(k) match alone is worth capturing. Beyond that, the IRA gives you another ${fmt(iraLimit)} of compounding room. Most people at your stage focus first on maxing the IRA, then increasing the 401(k) percentage gradually.`;
+    } else if (total < 60000) {
+      insight = `You can shelter ${fmt(total)} this year — substantial. Maxing all of this would save approximately ${fmt(taxSaved)} in federal tax at your bracket. Over a 30-year career, consistently maxing these accounts produces multi-million dollar retirement balances.`;
+    } else {
+      insight = `Your tax-advantaged capacity is significant: ${fmt(total)}. If you can fund all of it, you save ${fmt(taxSaved)} in federal tax this year alone — money that compounds untaxed for decades. The Mega Backdoor Roth ${mega ? 'is your highest-leverage move' : 'is worth investigating with your HR — most plans don\'t offer it, but the ones that do unlock significant additional Roth space'}.`;
+    }
+    document.getElementById('m-insight-text').textContent = insight;
+  }
+
+  ['m-age', 'm-income', 'm-match'].forEach(id => document.getElementById(id).addEventListener('input', updateMaxer));
+  document.querySelectorAll('input[name="m-filing"], input[name="m-hsa"], input[name="m-mega"]').forEach(el => el.addEventListener('change', updateMaxer));
+  updateMaxer();
+
+  // ============================================================
+  // TOOL 06: ROTH VS TRADITIONAL DECISION
+  // ============================================================
+  function updateRothDecision() {
+    const contrib = parseFloat(document.getElementById('r-contrib').value) || 0;
+    const nowRate = parseFloat(document.querySelector('input[name="r-now"]:checked').value) / 100;
+    const futureRate = parseFloat(document.querySelector('input[name="r-future"]:checked').value) / 100;
+    const years = parseInt(document.getElementById('r-years-slider').value);
+    const ret = parseFloat(document.getElementById('r-return-slider').value) / 100;
+
+    document.getElementById('r-years-val').textContent = years;
+    document.getElementById('r-return-val').textContent = (ret * 100).toFixed(1);
+
+    // Roth: contribute post-tax dollars. Cost today = contrib (you already paid tax). FV is fully tax-free.
+    // Roth balance at retirement = contrib * (1 + ret)^years (tax-free withdrawal)
+    const rothFV = contrib * Math.pow(1 + ret, years);
+    const rothAfterTax = rothFV; // no tax on withdrawal
+
+    // Traditional: contribute pretax. Cost today = contrib * (1 - nowRate). The "saved" tax could be invested,
+    // but for apples-to-apples we compare same gross contribution.
+    // FV is taxed at future rate when withdrawn.
+    const tradFV = contrib * Math.pow(1 + ret, years);
+    const tradAfterTax = tradFV * (1 - futureRate);
+
+    // Tax savings today from traditional contribution
+    const tradTaxSavedNow = contrib * nowRate;
+
+    document.getElementById('r-roth-end').textContent = fmt(rothAfterTax);
+    document.getElementById('r-trad-end').textContent = fmt(tradAfterTax);
+    document.getElementById('r-roth-cost').textContent = 'Cost today: ' + fmt(contrib);
+    document.getElementById('r-trad-cost').textContent = 'Tax savings today: ' + fmt(tradTaxSavedNow);
+
+    const diff = rothAfterTax - tradAfterTax;
+    let winner, winnerDetail;
+    if (Math.abs(diff) / Math.max(rothAfterTax, tradAfterTax) < 0.02) {
+      winner = '<em>It\'s a tie</em>';
+      winnerDetail = `Within 2% — the math is essentially neutral. Pick based on flexibility: Roth offers tax-free withdrawals, no RMDs, and contribution-withdrawal flexibility. Traditional gives you the upfront tax deduction now.`;
+    } else if (diff > 0) {
+      winner = '<em>Roth</em> wins';
+      winnerDetail = `Roth produces ${fmt(diff)} more after-tax wealth. Because your expected retirement bracket (${(futureRate * 100).toFixed(0)}%) is ${futureRate > nowRate ? 'higher than' : 'equal to or'} your current bracket (${(nowRate * 100).toFixed(0)}%), locking in today's tax rate pays off.`;
+    } else {
+      winner = '<em>Traditional</em> wins';
+      winnerDetail = `Traditional produces ${fmt(-diff)} more after-tax wealth. Because your retirement bracket (${(futureRate * 100).toFixed(0)}%) is lower than your current bracket (${(nowRate * 100).toFixed(0)}%), deferring tax to retirement is the better deal. You also get a ${fmt(tradTaxSavedNow)} tax deduction this year.`;
+    }
+    document.getElementById('r-winner').innerHTML = winner;
+    document.getElementById('r-winner-detail').textContent = winnerDetail;
+
+    // Chart: simple bar comparison
+    drawRothChart(rothAfterTax, tradAfterTax, contrib);
+
+    // Insight
+    let insightText = '';
+    if (futureRate > nowRate) {
+      insightText = `You expect your retirement bracket to be higher than your current bracket. This is unusual — most people retire to a lower bracket. If you're confident about this (e.g., you're a resident physician about to become an attending), Roth is the clear choice.`;
+    } else if (futureRate < nowRate - 0.10) {
+      insightText = `You expect a substantially lower bracket in retirement. Traditional contributions capture today's higher tax savings, and you pay tax at the lower future rate. This is the standard logic for high earners in peak years.`;
+    } else {
+      insightText = `Your current and expected retirement brackets are similar. Mathematically, Roth and Traditional produce nearly identical results — but Roth offers more flexibility (no RMDs, easier estate transfer, tax-free in retirement regardless of future rate changes). Many planners default to Roth in this zone for the optionality.`;
+    }
+    document.getElementById('r-insight-text').textContent = insightText;
+  }
+
+  function drawRothChart(roth, trad, contrib) {
+    const svg = document.getElementById('roth-chart');
+    const w = 600, h = 240, pad = { t: 30, r: 30, b: 60, l: 70 };
+    const innerW = w - pad.l - pad.r;
+    const innerH = h - pad.t - pad.b;
+    const maxVal = Math.max(roth, trad, 1) * 1.1;
+    const yScale = v => pad.t + innerH - (v / maxVal) * innerH;
+
+    const barW = 110;
+    const rothX = pad.l + innerW * 0.3 - barW / 2;
+    const tradX = pad.l + innerW * 0.7 - barW / 2;
+
+    const rothH = innerH - (yScale(roth) - pad.t);
+    const tradH = innerH - (yScale(trad) - pad.t);
+
+    const yLabels = [];
+    for (let i = 0; i <= 4; i++) {
+      const v = (maxVal / 4) * i;
+      const y = yScale(v);
+      yLabels.push(`<line x1="${pad.l}" y1="${y}" x2="${w - pad.r}" y2="${y}" stroke="#d4c7a8" stroke-width="0.5" opacity="0.4"/>`);
+      yLabels.push(`<text x="${pad.l - 8}" y="${y + 4}" text-anchor="end" font-family="JetBrains Mono" font-size="10" fill="#6e6450">${fmt(v)}</text>`);
+    }
+
+    svg.innerHTML = `
+      ${yLabels.join('')}
+      <rect x="${rothX}" y="${yScale(roth)}" width="${barW}" height="${rothH}" fill="#c9a961" rx="2"/>
+      <text x="${rothX + barW / 2}" y="${yScale(roth) - 10}" text-anchor="middle" font-family="JetBrains Mono" font-size="12" font-weight="600" fill="#0f1e3a">${fmt(roth)}</text>
+      <text x="${rothX + barW / 2}" y="${h - 30}" text-anchor="middle" font-family="Playfair Display" font-size="15" font-style="italic" fill="#0f1e3a">Roth</text>
+      <text x="${rothX + barW / 2}" y="${h - 14}" text-anchor="middle" font-family="Inter" font-size="11" fill="#6e6450">After-tax ending</text>
+      <rect x="${tradX}" y="${yScale(trad)}" width="${barW}" height="${tradH}" fill="#0f1e3a" rx="2"/>
+      <text x="${tradX + barW / 2}" y="${yScale(trad) - 10}" text-anchor="middle" font-family="JetBrains Mono" font-size="12" font-weight="600" fill="#0f1e3a">${fmt(trad)}</text>
+      <text x="${tradX + barW / 2}" y="${h - 30}" text-anchor="middle" font-family="Playfair Display" font-size="15" font-style="italic" fill="#0f1e3a">Traditional</text>
+      <text x="${tradX + barW / 2}" y="${h - 14}" text-anchor="middle" font-family="Inter" font-size="11" fill="#6e6450">After-tax ending</text>
+    `;
+  }
+
+  ['r-contrib'].forEach(id => document.getElementById(id).addEventListener('input', updateRothDecision));
+  document.getElementById('r-years-slider').addEventListener('input', updateRothDecision);
+  document.getElementById('r-return-slider').addEventListener('input', updateRothDecision);
+  document.querySelectorAll('input[name="r-now"], input[name="r-future"]').forEach(el => el.addEventListener('change', updateRothDecision));
+  updateRothDecision();
+
+  // ============================================================
+  // TOOL 07: RENT VS BUY
+  // ============================================================
+  function updateRentBuy() {
+    const price = parseFloat(document.getElementById('b-price').value) || 0;
+    const downPct = parseFloat(document.getElementById('b-down-slider').value) / 100;
+    const rate = parseFloat(document.getElementById('b-rate-slider').value) / 100;
+    const propTax = parseFloat(document.getElementById('b-tax-slider').value) / 100;
+    const appr = parseFloat(document.getElementById('b-appr-slider').value) / 100;
+    const rent = parseFloat(document.getElementById('b-rent').value) || 0;
+    const rentInc = parseFloat(document.getElementById('b-rentinc-slider').value) / 100;
+    const invRet = parseFloat(document.getElementById('b-invret-slider').value) / 100;
+    const years = parseInt(document.getElementById('b-years-slider').value);
+
+    // Update display values
+    document.getElementById('b-down-val').textContent = (downPct * 100).toFixed(0);
+    document.getElementById('b-down-amount').textContent = fmt(price * downPct);
+    document.getElementById('b-rate-val').textContent = (rate * 100).toFixed(2);
+    document.getElementById('b-tax-val').textContent = (propTax * 100).toFixed(1);
+    document.getElementById('b-appr-val').textContent = (appr * 100).toFixed(1);
+    document.getElementById('b-rentinc-val').textContent = (rentInc * 100).toFixed(1);
+    document.getElementById('b-invret-val').textContent = (invRet * 100).toFixed(1);
+    document.getElementById('b-years-val').textContent = years;
+
+    // Buying calculations
+    const downPayment = price * downPct;
+    const loanAmount = price - downPayment;
+    const monthlyRate = rate / 12;
+    const numPayments = 30 * 12; // 30-year mortgage
+    const monthlyPI = loanAmount * (monthlyRate * Math.pow(1 + monthlyRate, numPayments)) / (Math.pow(1 + monthlyRate, numPayments) - 1);
+
+    // Buying yearly costs (year 1 estimate)
+    const yearlyPropTax = price * propTax; // approximation; will grow with home value
+    const yearlyMaintenance = price * 0.01; // ~1% annually
+    const yearlyInsurance = price * 0.004; // ~0.4% annually
+    const buyingFixedYearly = monthlyPI * 12;
+    const buyingTotalYear1 = buyingFixedYearly + yearlyPropTax + yearlyMaintenance + yearlyInsurance;
+
+    // Run simulation year by year
+    const buySeries = [], rentSeries = [];
+    let homeValue = price;
+    let loanBalance = loanAmount;
+    let renterPortfolio = downPayment; // Renter invests the down payment instead
+    let currentRent = rent;
+    let currentPropTax = yearlyPropTax;
+    let currentMaint = yearlyMaintenance;
+    let currentIns = yearlyInsurance;
+
+    buySeries.push({ year: 0, net: downPayment }); // initial position: cash put into home
+    rentSeries.push({ year: 0, net: downPayment }); // renter starts with same cash to invest
+
+    for (let y = 1; y <= years; y++) {
+      // Home value grows
+      homeValue *= (1 + appr);
+      currentPropTax *= (1 + appr); // prop tax tracks home value approximately
+      currentMaint *= 1.025; // maintenance grows with inflation
+      currentIns *= 1.025;
+
+      // Loan amortizes (rough monthly amortization for the year)
+      const yearlyInterest = loanBalance * rate;
+      const yearlyPrincipal = buyingFixedYearly - yearlyInterest;
+      loanBalance = Math.max(0, loanBalance - yearlyPrincipal);
+
+      // Renter side: monthly housing cost difference invested
+      const buyerYearlyCost = buyingFixedYearly + currentPropTax + currentMaint + currentIns;
+      const renterYearlyCost = currentRent * 12;
+      const monthlyDiff = (buyerYearlyCost - renterYearlyCost) / 12;
+
+      // Renter invests the difference if buying costs more
+      if (monthlyDiff > 0) {
+        renterPortfolio = renterPortfolio * (1 + invRet) + monthlyDiff * 12;
+      } else {
+        // Renting costs more — renter has less to invest, dips into portfolio
+        renterPortfolio = renterPortfolio * (1 + invRet) + monthlyDiff * 12;
+        if (renterPortfolio < 0) renterPortfolio = 0;
+      }
+
+      currentRent *= (1 + rentInc);
+
+      // Buyer's net position = home value minus loan balance (= equity), no separate cash invested
+      const buyerEquity = homeValue - loanBalance;
+      buySeries.push({ year: y, net: buyerEquity });
+      rentSeries.push({ year: y, net: renterPortfolio });
+    }
+
+    // Final values
+    const buyerNet = buySeries[buySeries.length - 1].net;
+    // Subtract selling costs (~6%) if buyer were to sell at end
+    const buyerNetAfterSelling = buyerNet - homeValue * 0.06;
+    const renterNet = rentSeries[rentSeries.length - 1].net;
+
+    document.getElementById('b-buy-end').textContent = fmt(buyerNetAfterSelling);
+    document.getElementById('b-rent-end').textContent = fmt(renterNet);
+    document.getElementById('b-buy-equity').textContent = 'Equity after 6% selling costs';
+    document.getElementById('b-rent-invest').textContent = 'Invested portfolio';
+
+    const diff = buyerNetAfterSelling - renterNet;
+    const winnerEl = document.getElementById('b-winner');
+    const winnerLabel = document.getElementById('b-winner-label');
+    const winnerSub = document.getElementById('b-winner-sub');
+
+    if (Math.abs(diff) < 10000) {
+      winnerEl.innerHTML = '<em>Roughly even</em>';
+      winnerLabel.textContent = 'BREAK-EVEN OUTCOME';
+      winnerSub.textContent = `Within $10K after ${years} years — decide on lifestyle, not math`;
+    } else if (diff > 0) {
+      winnerEl.innerHTML = '<em>Buying</em> wins';
+      winnerLabel.textContent = 'BUYING WINS BY';
+      winnerEl.innerHTML = fmt(diff);
+      winnerSub.textContent = `Buying produces ${fmt(diff)} more net wealth over ${years} years`;
+    } else {
+      winnerEl.innerHTML = fmt(-diff);
+      winnerLabel.textContent = 'RENTING WINS BY';
+      winnerSub.textContent = `Renting and investing produces ${fmt(-diff)} more wealth over ${years} years`;
+    }
+
+    drawRentChart(buySeries, rentSeries);
+  }
+
+  function drawRentChart(buy, rent) {
+    const svg = document.getElementById('rent-chart');
+    const w = 600, h = 260, pad = { t: 30, r: 20, b: 40, l: 70 };
+    const innerW = w - pad.l - pad.r;
+    const innerH = h - pad.t - pad.b;
+    const allVals = [...buy.map(s => s.net), ...rent.map(s => s.net)];
+    const maxVal = Math.max(...allVals, 1) * 1.05;
+    const minVal = Math.min(0, ...allVals);
+    const xScale = i => pad.l + (buy.length > 1 ? (i / (buy.length - 1)) * innerW : 0);
+    const yScale = v => pad.t + innerH - ((v - minVal) / (maxVal - minVal)) * innerH;
+
+    const buyPath = buy.map((s, i) => `${i === 0 ? 'M' : 'L'} ${xScale(i)} ${yScale(s.net)}`).join(' ');
+    const rentPath = rent.map((s, i) => `${i === 0 ? 'M' : 'L'} ${xScale(i)} ${yScale(s.net)}`).join(' ');
+
+    const yLabels = [];
+    for (let i = 0; i <= 4; i++) {
+      const v = minVal + (maxVal - minVal) * (i / 4);
+      const y = yScale(v);
+      yLabels.push(`<line x1="${pad.l}" y1="${y}" x2="${w - pad.r}" y2="${y}" stroke="#d4c7a8" stroke-width="0.5" opacity="0.4"/>`);
+      yLabels.push(`<text x="${pad.l - 8}" y="${y + 4}" text-anchor="end" font-family="JetBrains Mono" font-size="10" fill="#6e6450">${fmt(v)}</text>`);
+    }
+
+    const xLabels = [];
+    const lastYear = buy[buy.length - 1].year;
+    const xStep = lastYear <= 10 ? 2 : 5;
+    for (let y = 0; y <= lastYear; y += xStep) {
+      const idx = buy.findIndex(s => s.year === y);
+      if (idx >= 0) {
+        const x = xScale(idx);
+        xLabels.push(`<text x="${x}" y="${h - 14}" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#6e6450">Yr ${y}</text>`);
+      }
+    }
+
+    svg.innerHTML = `
+      ${yLabels.join('')}
+      <path d="${buyPath}" stroke="#0f1e3a" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+      <path d="${rentPath}" stroke="#c9a961" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-dasharray="6 3"/>
+      ${xLabels.join('')}
+      <g transform="translate(${pad.l + 12}, ${pad.t})">
+        <rect x="0" y="0" width="140" height="44" fill="#faf6ea" stroke="#d4c7a8" stroke-width="0.5" rx="2"/>
+        <line x1="8" y1="14" x2="28" y2="14" stroke="#0f1e3a" stroke-width="2.5"/>
+        <text x="34" y="17" font-family="Inter" font-size="11" fill="#0f1e3a">Buying (equity)</text>
+        <line x1="8" y1="30" x2="28" y2="30" stroke="#c9a961" stroke-width="2.5" stroke-dasharray="4 2"/>
+        <text x="34" y="33" font-family="Inter" font-size="11" fill="#0f1e3a">Renting (invested)</text>
+      </g>
+    `;
+  }
+
+  ['b-price', 'b-rent'].forEach(id => document.getElementById(id).addEventListener('input', updateRentBuy));
+  ['b-down-slider', 'b-rate-slider', 'b-tax-slider', 'b-appr-slider', 'b-rentinc-slider', 'b-invret-slider', 'b-years-slider'].forEach(id => document.getElementById(id).addEventListener('input', updateRentBuy));
+  updateRentBuy();
+
+  // ============================================================
+  // TOOL 08: BACKDOOR ROTH CHECKLIST
+  // ============================================================
+  function loadChecklist() {
+    const saved = store.get('bd_checklist', {});
+    document.querySelectorAll('#bd-checklist li').forEach(li => {
+      const id = li.dataset.id;
+      const checkbox = li.querySelector('input[type="checkbox"]');
+      checkbox.checked = !!saved[id];
+      li.classList.toggle('checked', !!saved[id]);
+    });
+    updateChecklistProgress();
+  }
+
+  function saveChecklist() {
+    const saved = {};
+    document.querySelectorAll('#bd-checklist li').forEach(li => {
+      const id = li.dataset.id;
+      const checkbox = li.querySelector('input[type="checkbox"]');
+      if (checkbox.checked) saved[id] = true;
+    });
+    store.set('bd_checklist', saved);
+  }
+
+  function updateChecklistProgress() {
+    const total = document.querySelectorAll('#bd-checklist li').length;
+    const done = document.querySelectorAll('#bd-checklist input[type="checkbox"]:checked').length;
+    document.getElementById('bd-done').textContent = done;
+    document.getElementById('bd-total').textContent = total;
+    document.getElementById('bd-progress-fill').style.width = (done / total * 100) + '%';
+  }
+
+  document.querySelectorAll('#bd-checklist input[type="checkbox"]').forEach(checkbox => {
+    checkbox.addEventListener('change', () => {
+      const li = checkbox.closest('li');
+      li.classList.toggle('checked', checkbox.checked);
+      saveChecklist();
+      updateChecklistProgress();
+    });
+  });
+
+  document.getElementById('bd-reset').onclick = () => {
+    if (!confirm('Reset all checkboxes? Use this at the start of each new tax year.')) return;
+    document.querySelectorAll('#bd-checklist input[type="checkbox"]').forEach(cb => {
+      cb.checked = false;
+      cb.closest('li').classList.remove('checked');
+    });
+    saveChecklist();
+    updateChecklistProgress();
+  };
+
+  loadChecklist();
+
+</script>
+
+</body>
+</html>
